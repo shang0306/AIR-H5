@@ -123,10 +123,16 @@
         </nav>
 
         <div class="header-actions">
-            <a class="btn btn-sm btn-primary header-download" href="downloads/AIR-Setup-1.0.0.exe" download>
+            <div class="header-download-group">
+                <a class="btn btn-sm btn-primary header-download" aria-label="立即下载 AIR" href="downloads/AIR-Setup-1.0.0.exe" download>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
                 <span>立即下载</span>
             </a>
+                <a class="btn btn-sm btn-lanzou header-lanzou" href="https://wwbgx.lanzouw.com/imVip4k6bnlg" target="_blank" rel="noopener noreferrer" data-lanzou-download aria-label="蓝奏云下载 AIR 安装包">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.58 5.6 5.6 0 0 0-10.82-1.8A4.7 4.7 0 0 0 7.5 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v5m0 0-2.2-2.2M12 16l2.2-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="header-lanzou-text">蓝奏云</span>
+                </a>
+            </div>
             <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav">
                 <span></span><span></span><span></span>
             </button>
@@ -153,10 +159,17 @@
             <a href="index.html#about">关于我们</a>
             <a class="mobile-api-link" href="api.html"><span>宏脚本 API 文档</span><span class="nav-api-badge">v1.0</span></a>
             <a href="downloads/AIR-Setup-1.0.0.exe" download>下载 AIR</a>
+            <a href="https://wwbgx.lanzouw.com/imVip4k6bnlg" target="_blank" rel="noopener noreferrer" data-lanzou-download>蓝奏云下载</a>
         </nav>
         <div class="mobile-nav-foot">
             <p>Windows 10 / 11 · 本地运行 · v1.0.0</p>
-            <a class="btn btn-primary btn-block" href="downloads/AIR-Setup-1.0.0.exe" download>获取安装包</a>
+            <div class="mobile-download-actions">
+                <a class="btn btn-primary btn-block" href="downloads/AIR-Setup-1.0.0.exe" download>获取安装包</a>
+                <a class="btn btn-lanzou btn-block" href="https://wwbgx.lanzouw.com/imVip4k6bnlg" target="_blank" rel="noopener noreferrer" data-lanzou-download>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.58 5.6 5.6 0 0 0-10.82-1.8A4.7 4.7 0 0 0 7.5 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v5m0 0-2.2-2.2M12 16l2.2-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    蓝奏云下载
+                </a>
+            </div>
         </div>
     </div>
 </div>
@@ -183,6 +196,10 @@
                         <a class="btn btn-primary" href="#quick-start">开始使用 <span aria-hidden="true">↓</span></a>
                         <a class="btn btn-ghost" href="#faq">查看常见问题</a>
                         <a class="btn btn-ghost" href="downloads/AIR-Setup-1.0.0.exe" download>下载 AIR</a>
+                        <a class="btn btn-lanzou" href="https://wwbgx.lanzouw.com/imVip4k6bnlg" target="_blank" rel="noopener noreferrer" data-lanzou-download>
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.58 5.6 5.6 0 0 0-10.82-1.8A4.7 4.7 0 0 0 7.5 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v5m0 0-2.2-2.2M12 16l2.2-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            蓝奏云下载
+                        </a>
                     </div>
                     <ul class="guide-hero-facts" aria-label="指南内容概览">
                         <li><strong>8 大</strong><span>核心功能说明</span></li>
@@ -379,7 +396,7 @@
                             <h3>下载并安装 AIR</h3>
                             <span class="guide-step-tag">准备</span>
                         </div>
-                        <p>点击页面中的“下载 AIR”获取 <code>AIR-Setup-1.0.0.exe</code>，双击安装包按向导完成安装。建议使用 Windows 10 / 11 64 位系统，并保留默认安装路径或选择有写入权限的目录。</p>
+                        <p>点击页面中的“下载 AIR”获取 <code>AIR-Setup-1.0.0.exe</code>，双击安装包按向导完成安装。若官网下载速度过慢，也可点击“蓝奏云下载”，弹窗会自动显示并复制下载密码 <code>67xe</code>，打开蓝奏云页面输入即可。建议使用 Windows 10 / 11 64 位系统，并保留默认安装路径或选择有写入权限的目录。</p>
                         <div class="guide-step-feedback"><strong>预期反馈：</strong>桌面与开始菜单出现 AIR 快捷方式，双击可正常启动主窗口。下载后可在<a href="index.html#download">首页下载区</a>核对 SHA-256 校验值。</div>
                     </div>
                 </li>
@@ -804,6 +821,10 @@
                 </div>
                 <div class="guide-cta-actions">
                     <a class="btn btn-primary btn-lg" href="downloads/AIR-Setup-1.0.0.exe" download>下载 AIR 安装包</a>
+                    <a class="btn btn-lanzou btn-lg" href="https://wwbgx.lanzouw.com/imVip4k6bnlg" target="_blank" rel="noopener noreferrer" data-lanzou-download>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.58 5.6 5.6 0 0 0-10.82-1.8A4.7 4.7 0 0 0 7.5 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v5m0 0-2.2-2.2M12 16l2.2-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        蓝奏云下载
+                    </a>
                     <a class="btn btn-ghost btn-lg" href="api.html">打开 API 文档 <span aria-hidden="true">→</span></a>
                 </div>
             </div>
@@ -826,6 +847,7 @@
             <a href="index.html#advantages">产品优势</a>
             <a href="guide.html">操作指南</a>
             <a href="index.html#download">下载安装</a>
+            <a href="https://wwbgx.lanzouw.com/imVip4k6bnlg" target="_blank" rel="noopener noreferrer" data-lanzou-download>蓝奏云下载</a>
         </nav>
         <nav class="footer-col" aria-label="帮助与支持">
             <h3>支持</h3>
