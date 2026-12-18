@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>操作指南 · AIR Warframe 智能桌面助手</title>
+    <meta name="description" content="AIR 操作指南：项目功能说明、下载安装与首次配置步骤、宏脚本与悬浮球操作详解、紫卡识别与 Warframe Market 查价流程，以及常见问题解答。">
+    <meta name="keywords" content="AIR操作指南,AIR使用教程,Warframe助手教程,悬浮球操作,宏脚本使用,紫卡识别,Warframe Market 查价,常见问题">
+    <meta name="author" content="AIR Team">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0f9490">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://shang0306.github.io/AIR-H5/guide.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:site_name" content="AIR">
+    <meta property="og:title" content="AIR 操作指南 · 功能说明、使用步骤与常见问题">
+    <meta property="og:description" content="从下载安装、首次配置到宏脚本与悬浮球操作，一份清晰的 AIR 使用手册，帮助新用户快速上手。">
+    <meta property="og:url" content="https://shang0306.github.io/AIR-H5/guide.html">
+    <meta property="og:image" content="https://shang0306.github.io/AIR-H5/assets/og-cover.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="AIR 操作指南">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AIR 操作指南 · 功能说明、使用步骤与常见问题">
+    <meta name="twitter:description" content="从下载安装、首次配置到宏脚本与悬浮球操作，一份清晰的 AIR 使用手册。">
+    <meta name="twitter:image" content="https://shang0306.github.io/AIR-H5/assets/og-cover.png">
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    <link rel="preload" as="image" href="assets/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/guide.css">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://shang0306.github.io/AIR-H5/guide.html#page",
+          "url": "https://shang0306.github.io/AIR-H5/guide.html",
+          "name": "AIR 操作指南",
+          "description": "AIR 项目功能说明、使用步骤、悬浮球操作与常见问题解答。",
+          "inLanguage": "zh-CN",
+          "isPartOf": { "@id": "https://shang0306.github.io/AIR-H5/#website" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "首页", "item": "https://shang0306.github.io/AIR-H5/" },
+            { "@type": "ListItem", "position": 2, "name": "操作指南", "item": "https://shang0306.github.io/AIR-H5/guide.html" }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "AIR 是免费的吗？",
+              "acceptedAnswer": { "@type": "Answer", "text": "AIR 桌面端可免费下载使用，核心功能均在本地运行。若后续推出增值服务，会在官网提前公示。" }
+            },
+            {
+              "@type": "Question",
+              "name": "我的截图、区域配置和宏脚本会上传到云端吗？",
+              "acceptedAnswer": { "@type": "Answer", "text": "不会。识别区域、宏脚本、配置与日志默认保存在本机；只有使用在线世界状态或市场行情时，才会访问对应的公开数据接口。" }
+            },
+            {
+              "@type": "Question",
+              "name": "AIR 支持哪些操作系统？",
+              "acceptedAnswer": { "@type": "Answer", "text": "支持 Windows 10 / Windows 11 64 位系统，依赖 WebView2 运行时，Windows 11 通常已内置。" }
+            },
+            {
+              "@type": "Question",
+              "name": "第一次启动时提示阅读用户须知，必须同意吗？",
+              "acceptedAnswer": { "@type": "Answer", "text": "首次启动会展示《用户须知与免责声明》，需要滚动阅读到底部后才能点击“已阅读并同意”进入程序；点击“拒绝”将直接退出。确认结果会保存在本机，之后启动不再重复弹出。" }
+            },
+            {
+              "@type": "Question",
+              "name": "悬浮球找不到或关闭后如何重新呼出？",
+              "acceptedAnswer": { "@type": "Answer", "text": "进入控制台、Warframe Market 或紫卡市场页面，点击主窗口右上角的火箭图标即可呼出；也可以右键系统托盘图标选择“显示悬浮球”。" }
+            },
+            {
+              "@type": "Question",
+              "name": "市场查价 F8 与紫卡识别 F9 没有反应怎么办？",
+              "acceptedAnswer": { "@type": "Answer", "text": "请先在悬浮球的分析工具菜单中启动对应识别并完成区域框选保存，再按快捷键；市场识别与紫卡识别互斥，切换前需先停止当前识别。同时确认快捷键未被其他软件占用。" }
+            },
+            {
+              "@type": "Question",
+              "name": "可以导入已有宏或备份配置吗？",
+              "acceptedAnswer": { "@type": "Answer", "text": "支持导入 .txt 宏文件。配置与宏分别保存在程序目录的 data/ 与 Scripts/ 文件夹，可直接备份和迁移。" }
+            },
+            {
+              "@type": "Question",
+              "name": "使用 AIR 是否会影响游戏公平性或违反规则？",
+              "acceptedAnswer": { "@type": "Answer", "text": "AIR 是独立第三方桌面辅助工具，不修改游戏文件、不注入游戏进程。请遵守游戏服务条款与社区规范，理性使用；AIR 与 Digital Extremes 等公司无隶属关系。" }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body class="guide-page">
+<a class="skip-link" href="#main">跳转到操作指南主要内容</a>
+
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="AIR 首页">
+            <img src="assets/logo.png" width="36" height="36" alt="" class="brand-logo">
+            <span class="brand-text">AIR<small>Warframe 智能桌面助手</small></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+            <a href="index.html#features">核心功能</a>
+            <a href="index.html#advantages">产品优势</a>
+            <a href="guide.html" class="is-active" aria-current="page">操作指南</a>
+            <a href="index.html#cases">用户案例</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="index.html#about">关于我们</a>
+            <a class="nav-api" href="api.html">API 文档<span class="nav-api-badge">v1.0</span></a>
+        </nav>
+
+        <div class="header-actions">
+            <a class="btn btn-sm btn-primary header-download" href="downloads/AIR-Setup-1.0.0.exe" download>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>立即下载</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="移动端导航">
+        <div class="mobile-nav-head">
+            <span class="brand">
+                <img src="assets/logo.png" width="32" height="32" alt="" class="brand-logo">
+                <span class="brand-text">AIR</span>
+            </span>
+            <button class="mobile-close" id="mobile-close" type="button" aria-label="关闭导航菜单">×</button>
+        </div>
+        <nav class="mobile-links" aria-label="移动端主导航">
+            <a href="index.html">首页</a>
+            <a href="index.html#features">核心功能</a>
+            <a href="guide.html" class="is-active" aria-current="page">操作指南</a>
+            <a href="index.html#advantages">产品优势</a>
+            <a href="index.html#cases">用户案例</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="index.html#about">关于我们</a>
+            <a class="mobile-api-link" href="api.html"><span>宏脚本 API 文档</span><span class="nav-api-badge">v1.0</span></a>
+            <a href="downloads/AIR-Setup-1.0.0.exe" download>下载 AIR</a>
+        </nav>
+        <div class="mobile-nav-foot">
+            <p>Windows 10 / 11 · 本地运行 · v1.0.0</p>
+            <a class="btn btn-primary btn-block" href="downloads/AIR-Setup-1.0.0.exe" download>获取安装包</a>
+        </div>
+    </div>
+</div>
+
+<main id="main">
+    <!-- 指南首屏 -->
+    <section class="guide-hero" id="top" aria-labelledby="guide-title">
+        <div class="hero-bg" aria-hidden="true">
+            <span class="blob blob-a"></span>
+            <span class="blob blob-b"></span>
+            <span class="grid-glow"></span>
+        </div>
+        <div class="container">
+            <nav class="breadcrumb" aria-label="面包屑导航">
+                <a href="index.html">首页</a><span aria-hidden="true">/</span>
+                <span aria-current="page">操作指南</span>
+            </nav>
+            <div class="guide-hero-grid">
+                <div class="guide-hero-copy reveal">
+                    <p class="eyebrow"><span class="eyebrow-dot"></span>USER GUIDE · 使用手册</p>
+                    <h1 id="guide-title">AIR 操作指南</h1>
+                    <p class="guide-hero-lead">从下载安装、首次配置到宏脚本、悬浮球、紫卡识别与市场查价，按步骤说明每个环节该怎么做、会看到什么反馈，并汇总高频问题，帮助新用户快速、安全地上手 AIR。</p>
+                    <div class="guide-hero-actions">
+                        <a class="btn btn-primary" href="#quick-start">开始使用 <span aria-hidden="true">↓</span></a>
+                        <a class="btn btn-ghost" href="#faq">查看常见问题</a>
+                        <a class="btn btn-ghost" href="downloads/AIR-Setup-1.0.0.exe" download>下载 AIR</a>
+                    </div>
+                    <ul class="guide-hero-facts" aria-label="指南内容概览">
+                        <li><strong>8 大</strong><span>核心功能说明</span></li>
+                        <li><strong>8 步</strong><span>首次使用流程</span></li>
+                        <li><strong>12 步</strong><span>悬浮球全流程</span></li>
+                        <li><strong>13 条</strong><span>常见问题解答</span></li>
+                    </ul>
+                </div>
+
+                <div class="guide-roadmap reveal" aria-label="阅读路线">
+                    <div class="guide-roadmap-head">
+                        <span class="guide-roadmap-kicker">READING PATH</span>
+                        <strong>4 个阶段，按顺序完成上手</strong>
+                    </div>
+                    <ol class="guide-roadmap-list">
+                        <li>
+                            <span class="roadmap-no">01</span>
+                            <div><a href="#guide-features">了解功能</a><p>先确认 AIR 能做什么，找到最常用的模块。</p></div>
+                        </li>
+                        <li>
+                            <span class="roadmap-no">02</span>
+                            <div><a href="#quick-start">完成首次配置</a><p>安装、确认用户须知与首次指南，框选识别区域并运行宏。</p></div>
+                        </li>
+                        <li>
+                            <span class="roadmap-no">03</span>
+                            <div><a href="#core-usage">掌握核心操作</a><p>宏脚本、OCR 区域、赏金、世界状态、紫卡与市场查价。</p></div>
+                        </li>
+                        <li>
+                            <span class="roadmap-no">04</span>
+                            <div><a href="#floating-ball">悬浮球与排障</a><p>12 步走完悬浮球流程，在 FAQ 中快速定位问题。</p></div>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+
+            <nav class="guide-toc reveal" aria-label="操作指南目录">
+                <a href="#guide-features"><span>01</span>项目功能说明</a>
+                <a href="#quick-start"><span>02</span>使用步骤</a>
+                <a href="#core-usage"><span>03</span>核心操作详解</a>
+                <a href="#floating-ball"><span>04</span>悬浮球操作</a>
+                <a href="#faq"><span>05</span>常见问题</a>
+                <a href="#advanced"><span>06</span>进阶资源</a>
+            </nav>
+        </div>
+    </section>
+
+    <!-- 一、项目功能说明 -->
+    <section class="section section-guide-features" id="guide-features" aria-labelledby="guide-features-title">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">01 · OVERVIEW</p>
+                <h2 id="guide-features-title">项目功能说明</h2>
+                <p class="section-desc">AIR 是一款面向 Windows 的 Warframe 智能桌面助手。下面按使用场景说明每个模块的用途与能力边界，方便你快速判断该从哪里开始。</p>
+            </div>
+
+            <div class="guide-feature-grid">
+                <article class="guide-feature-card reveal">
+                    <span class="guide-feature-badge">01</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3M7.5 12h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>OCR 智能识别</h3>
+                    <p>可视化框选屏幕区域，支持单区域与多区域模式；自动读取屏幕文本并输出识别结果与运行日志，可用关键词匹配结果作为后续宏动作的判断条件。</p>
+                    <ul class="guide-feature-points">
+                        <li>拖动框选区域，支持位置与坐标微调</li>
+                        <li>识别结果包含文本、位置与属性，可供宏脚本读取</li>
+                        <li>识别过程在本机完成，不上传截图</li>
+                    </ul>
+                    <div class="tags"><span>区域框选</span><span>多区域</span><span>本地 OCR</span></div>
+                </article>
+
+                <article class="guide-feature-card reveal">
+                    <span class="guide-feature-badge">02</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="m8 6-5 6 5 6M16 6l5 6-5 6M13.5 4l-3 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>可视化宏脚本</h3>
+                    <p>内置脚本编辑器、语法检查与行号高亮，支持宏列表管理与 <code>.txt</code> 文件导入导出。脚本可按条件组合 OCR、鼠标、键盘、等待与循环等操作，再用热键或自动模式触发。</p>
+                    <ul class="guide-feature-points">
+                        <li>新建或导入脚本，保存前自动检查语法</li>
+                        <li>支持热键手动启动与自动循环两种触发方式</li>
+                        <li>共 36 个公开函数命令，完整说明见 API 文档</li>
+                    </ul>
+                    <div class="tags"><span>语法检查</span><span>导入导出</span><span>热键 / 自动触发</span></div>
+                </article>
+
+                <article class="guide-feature-card reveal">
+                    <span class="guide-feature-badge">03</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3M13 15h3M8 18h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>赏金与轮换追踪</h3>
+                    <p>覆盖希图斯、福尔图娜、魔胎之境、扎里曼、解剖圣所与 1999 霍瓦尼亚六大地区，集中查看当前任务与奖励列表，不用在多个页面之间来回切换。</p>
+                    <ul class="guide-feature-points">
+                        <li>六大地区一键切换，任务奖励清晰列出</li>
+                        <li>轮换信息自动同步，减少手动查网页的时间</li>
+                        <li>适合每天上线先看赏金与刷新进度的玩家</li>
+                    </ul>
+                    <div class="tags"><span>6 大地区</span><span>奖励详情</span><span>轮换同步</span></div>
+                </article>
+
+                <article class="guide-feature-card reveal">
+                    <span class="guide-feature-badge">04</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>世界状态中心</h3>
+                    <p>集中展示突击、执刑、裂隙、仲裁与 1999 日历等世界状态信息，常用节点与刷新状态实时可见，便于规划当天的刷取路线。</p>
+                    <ul class="guide-feature-points">
+                        <li>突击、执刑、仲裁与裂隙信息聚合展示</li>
+                        <li>1999 日历与轮换提醒，一眼掌握刷新节点</li>
+                        <li>在线数据查询失败时支持稍后重试</li>
+                    </ul>
+                    <div class="tags"><span>裂隙 / 仲裁</span><span>1999 日历</span><span>实时状态</span></div>
+                </article>
+
+                <article class="guide-feature-card reveal">
+                    <span class="guide-feature-badge">05</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m17 8 2-3 2 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>紫卡与市场行情</h3>
+                    <p>支持紫卡截图识别、词条评分与价格参考；接入 Warframe Market 行情与订单工具，查价、复制交易指令与沟通话术都能在桌面端完成。</p>
+                    <ul class="guide-feature-points">
+                        <li>框选紫卡属性区域，按默认 F9 触发出分析结果窗</li>
+                        <li>框选市场物品名称区域，按默认 F8 弹出悬浮价格窗</li>
+                        <li>市场识别与紫卡识别互斥，避免同时抢占快捷键</li>
+                    </ul>
+                    <div class="tags"><span>紫卡识别</span><span>评分参考</span><span>快捷交易</span></div>
+                </article>
+
+                <article class="guide-feature-card reveal">
+                    <span class="guide-feature-badge">06</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>悬浮球与主题外观</h3>
+                    <p>悬浮球环形快捷菜单随时唤出常用操作，控制台与分析工具场景自动切换菜单；多套主题一键切换，兼顾长时间使用的舒适度与个性表达。</p>
+                    <ul class="guide-feature-points">
+                        <li>单击中心圆展开 3 个扇形快捷按钮</li>
+                        <li>长按约 0.25 秒拖动位置，蓝色待机、绿色运行</li>
+                        <li>可显示悬浮日志窗、市场悬浮价格窗与紫卡结果窗</li>
+                    </ul>
+                    <div class="tags"><span>环形菜单</span><span>多主题</span><span>悬浮日志</span></div>
+                </article>
+
+                <article class="guide-feature-card reveal">
+                    <span class="guide-feature-badge">07</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 12H6L5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    </div>
+                    <h3>背包数据与本地管理</h3>
+                    <p>提供背包数据查看等辅助能力，同时把你的界面配置、识别区域、宏脚本与运行日志集中保存在本机目录，方便备份、迁移与问题排查。</p>
+                    <ul class="guide-feature-points">
+                        <li>界面配置与识别区域保存在 <code>data/</code></li>
+                        <li>宏脚本保存在 <code>Scripts/</code>，可整体复制备份</li>
+                        <li>运行日志保存在 <code>logs/</code>，用于定位异常</li>
+                    </ul>
+                    <div class="tags"><span>背包数据</span><span>本地配置</span><span>备份迁移</span></div>
+                </article>
+
+                <article class="guide-feature-card reveal">
+                    <span class="guide-feature-badge">08</span>
+                    <div class="feature-icon" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3 5 6v5c0 4.4 2.9 8.2 7 9.5 4.1-1.3 7-5.1 7-9.5V6l-7-3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </div>
+                    <h3>本地优先与数据隐私</h3>
+                    <p>识别区域、宏脚本、配置与日志默认保存在本机；只有使用在线世界状态、赏金轮换或市场行情时，才会访问对应的公开数据接口，无需注册账号。</p>
+                    <ul class="guide-feature-points">
+                        <li>核心自动化与 OCR 识别均在本地运行</li>
+                        <li>不修改游戏文件、不注入游戏进程</li>
+                        <li>请遵守游戏服务条款与社区规范，理性使用</li>
+                    </ul>
+                    <div class="tags"><span>本地保存</span><span>无需登录</span><span>独立第三方工具</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 二、使用步骤 -->
+    <section class="section section-quick-start" id="quick-start" aria-labelledby="quick-start-title">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">02 · GETTING STARTED</p>
+                <h2 id="quick-start-title">使用步骤：从安装到第一次运行</h2>
+                <p class="section-desc">按照下面 8 个步骤操作，即可完成首次配置并启动第一个宏脚本。每一步都标明了操作位置与预期反馈，遇到问题可直接跳转到对应 FAQ。</p>
+            </div>
+
+            <ol class="guide-steps">
+                <li class="guide-step reveal">
+                    <div class="guide-step-no">01</div>
+                    <div class="guide-step-body">
+                        <div class="guide-step-head">
+                            <h3>下载并安装 AIR</h3>
+                            <span class="guide-step-tag">准备</span>
+                        </div>
+                        <p>点击页面中的“下载 AIR”获取 <code>AIR-Setup-1.0.0.exe</code>，双击安装包按向导完成安装。建议使用 Windows 10 / 11 64 位系统，并保留默认安装路径或选择有写入权限的目录。</p>
+                        <div class="guide-step-feedback"><strong>预期反馈：</strong>桌面与开始菜单出现 AIR 快捷方式，双击可正常启动主窗口。下载后可在<a href="index.html#download">首页下载区</a>核对 SHA-256 校验值。</div>
+                    </div>
+                </li>
+
+                <li class="guide-step reveal">
+                    <div class="guide-step-no">02</div>
+                    <div class="guide-step-body">
+                        <div class="guide-step-head">
+                            <h3>首次启动：阅读并同意用户须知</h3>
+                            <span class="guide-step-tag">首次启动</span>
+                        </div>
+                        <p>首次启动会强制弹出《用户须知与免责声明》模态框。该弹窗不能通过 ESC 或点击空白处关闭，请完整阅读并将内容滚动到底部，然后点击“已阅读并同意”进入程序；点击“拒绝”将直接退出。</p>
+                        <div class="guide-step-feedback"><strong>预期反馈：</strong>同意后弹窗关闭并按正常流程进入主界面；确认状态会保存在本机，之后启动不再重复弹出。</div>
+                    </div>
+                </li>
+
+                <li class="guide-step reveal">
+                    <div class="guide-step-no">03</div>
+                    <div class="guide-step-body">
+                        <div class="guide-step-head">
+                            <h3>浏览首次启动功能操作指南</h3>
+                            <span class="guide-step-tag">首次启动</span>
+                        </div>
+                        <p>完成须知同意后，程序会自动弹出功能操作指南，逐一介绍宏功能、悬浮功能、悬浮球菜单等核心能力。该指南不是强制弹窗，可以翻阅后点击底部“我已了解”关闭；之后也可以在“关于我们”中再次查看。</p>
+                        <div class="guide-step-feedback"><strong>预期反馈：</strong>点击“我已了解”后进入主界面，指南不会在后续启动时重复自动弹出。</div>
+                    </div>
+                </li>
+
+                <li class="guide-step reveal">
+                    <div class="guide-step-no">04</div>
+                    <div class="guide-step-body">
+                        <div class="guide-step-head">
+                            <h3>确认游戏分辨率并框选识别区域</h3>
+                            <span class="guide-step-tag">OCR 配置</span>
+                        </div>
+                        <p>先确认游戏窗口分辨率与缩放比例保持稳定，再进入控制台点击“添加区域”，在屏幕上拖动鼠标框选需要识别的位置。框选后可在区域卡片中微调坐标并保存；有多个识别目标时可继续添加区域。</p>
+                        <div class="guide-step-feedback"><strong>预期反馈：</strong>区域卡片显示已保存的坐标与预览结果；触发 OCR 时能够读取到目标文本并写入日志。</div>
+                    </div>
+                </li>
+
+                <li class="guide-step reveal">
+                    <div class="guide-step-no">05</div>
+                    <div class="guide-step-body">
+                        <div class="guide-step-head">
+                            <h3>新建或导入宏脚本</h3>
+                            <span class="guide-step-tag">宏脚本</span>
+                        </div>
+                        <p>打开宏编辑器，点击新建编写脚本，或导入已有的 <code>.txt</code> 宏文件。编辑器提供行号高亮与语法检查，保存前请确认没有语法错误。脚本中用到的 OCR 变量、点击与按键命令可查阅 <a href="api.html">API 文档</a>。</p>
+                        <div class="guide-step-feedback"><strong>预期反馈：</strong>脚本保存成功并出现在宏列表中，语法检查通过，宏状态显示“就绪”。</div>
+                    </div>
+                </li>
+
+                <li class="guide-step reveal">
+                    <div class="guide-step-no">06</div>
+                    <div class="guide-step-body">
+                        <div class="guide-step-head">
+                            <h3>设置触发方式并启动宏</h3>
+                            <span class="guide-step-tag">运行</span>
+                        </div>
+                        <p>为当前宏设置热键，或在控制台选择自动模式/自动循环；确认识别区域与脚本都已就绪后点击“启动”。运行过程中可在控制台查看实时日志，随时点击“关闭/停止”结束当前宏。</p>
+                        <div class="guide-step-feedback"><strong>预期反馈：</strong>宏状态切换为运行中，运行日志按步骤输出；停止后状态恢复为待机，日志保留供复盘。</div>
+                    </div>
+                </li>
+
+                <li class="guide-step reveal">
+                    <div class="guide-step-no">07</div>
+                    <div class="guide-step-body">
+                        <div class="guide-step-head">
+                            <h3>呼出悬浮球，使用快捷操作</h3>
+                            <span class="guide-step-tag">悬浮球</span>
+                        </div>
+                        <p>进入控制台、Warframe Market 或紫卡市场页面，点击主窗口右上角的火箭图标，按提示选择主窗口收缩方式后，悬浮球会出现在桌面右侧。单击中心圆展开扇形菜单，即可启停脚本、打开悬浮日志，或启动市场查价与紫卡识别。</p>
+                        <div class="guide-step-feedback"><strong>预期反馈：</strong>中心圆蓝色表示待机、绿色表示脚本或识别正在运行；点击扇形按钮能获得对应反馈。完整流程见<a href="#floating-ball">悬浮球操作专题</a>。</div>
+                    </div>
+                </li>
+
+                <li class="guide-step reveal">
+                    <div class="guide-step-no">08</div>
+                    <div class="guide-step-body">
+                        <div class="guide-step-head">
+                            <h3>备份配置并在更新前留存数据</h3>
+                            <span class="guide-step-tag">维护</span>
+                        </div>
+                        <p>确认使用顺畅后，建议定期备份程序目录下的 <code>data/</code>（配置与识别区域）和 <code>Scripts/</code>（宏脚本）。需要迁移到其他电脑或更新版本时，复制这两个文件夹即可恢复你的常用设置。</p>
+                        <div class="guide-step-feedback"><strong>预期反馈：</strong>备份文件夹中包含你的宏与配置；恢复后区域与宏列表可继续使用。</div>
+                    </div>
+                </li>
+            </ol>
+
+            <div class="guide-tip reveal">
+                <strong>小提示：</strong>第一次运行建议先用一条简单的“识别确认按钮 → 拟人点击 → 等待”脚本验证区域与热键是否正常，再逐步增加判断与循环，排查问题会更轻松。
+                <a href="#faq">遇到问题？查看常见问题 ↓</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 三、核心操作详解 -->
+    <section class="section section-core-usage" id="core-usage" aria-labelledby="core-usage-title">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">03 · CORE OPERATIONS</p>
+                <h2 id="core-usage-title">核心功能操作详解</h2>
+                <p class="section-desc">掌握以下六个高频场景的操作要点与反馈，就能覆盖日常赏金、自动化脚本、市场查价与紫卡分析的大部分使用需求。</p>
+            </div>
+
+            <div class="guide-usage-grid">
+                <article class="guide-usage-card reveal">
+                    <div class="guide-usage-head">
+                        <span class="guide-usage-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="m7 9 3 3-3 3M13 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <h3>宏脚本：编辑、检查与触发</h3>
+                    </div>
+                    <ol class="guide-mini-steps">
+                        <li>在宏列表选择已有脚本或点击新建，进入编辑器编写流程。</li>
+                        <li>使用 <code>ocrCheck</code> 等命令读取识别结果，结合 <code>if</code>/<code>for</code> 判断与循环；完整函数见 <a href="api.html">API 文档</a>。</li>
+                        <li>保存前查看语法检查结果，确认命令拼写、参数数量与类型正确。</li>
+                        <li>为脚本绑定热键，或在控制台选择自动模式；点击启动后观察运行日志。</li>
+                    </ol>
+                    <p class="guide-usage-note">排查建议：若脚本没有继续执行，先看 <code>logs/run.log</code> 中最后一步的日志；若是 OCR 条件不成立，回到区域卡片确认框选范围和关键词。</p>
+                </article>
+
+                <article class="guide-usage-card reveal">
+                    <div class="guide-usage-head">
+                        <span class="guide-usage-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>识别区域：让 OCR 更稳定</h3>
+                    </div>
+                    <ol class="guide-mini-steps">
+                        <li>进入控制台点击“添加区域”，框选文字清晰、背景相对干净的范围。</li>
+                        <li>框选时只保留目标文字，避免把相邻按钮、动态特效或聊天框带入区域。</li>
+                        <li>保持游戏分辨率与界面缩放比例不变；切换分辨率后需要重新检查区域。</li>
+                        <li>保存后先手动识别一次，确认结果与预期文本一致，再让宏引用该区域变量。</li>
+                    </ol>
+                    <p class="guide-usage-note">若文字识别不准：先放大或提高游戏界面文字清晰度，再缩小框选范围；全屏独占或窗口遮挡也可能影响截图，请保持游戏窗口可见。</p>
+                </article>
+
+                <article class="guide-usage-card reveal">
+                    <div class="guide-usage-head">
+                        <span class="guide-usage-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>赏金轮换与世界状态</h3>
+                    </div>
+                    <ol class="guide-mini-steps">
+                        <li>打开赏金与轮换页面，在希图斯、福尔图娜、魔胎之境、扎里曼、解剖圣所与 1999 霍瓦尼亚之间切换。</li>
+                        <li>查看每个地区的任务列表与奖励，优先处理自己需要的部件或资源。</li>
+                        <li>在世界状态中心查看突击、执刑、裂隙、仲裁与 1999 日历，规划当天的刷取顺序。</li>
+                        <li>如遇在线数据加载失败，先检查网络后刷新或稍后重试；本地配置不受影响。</li>
+                    </ol>
+                    <p class="guide-usage-note">这些页面只读取公开数据，不涉及账号登录；轮换时间以游戏内实际显示为准。</p>
+                </article>
+
+                <article class="guide-usage-card reveal">
+                    <div class="guide-usage-head">
+                        <span class="guide-usage-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>紫卡识别与 Warframe Market 查价</h3>
+                    </div>
+                    <ol class="guide-mini-steps">
+                        <li>在 Warframe Market 或紫卡市场页面点击标题栏火箭图标呼出悬浮球。</li>
+                        <li>点击分析工具菜单中的“启动紫卡识别”，按提示框选紫卡属性区域并保存，自动开始监听；按默认 <code>F9</code> 弹出紫卡分析结果窗。</li>
+                        <li>点击“启动 Warframe Market 识别”，框选物品名称区域并保存；按默认 <code>F8</code> 弹出悬浮价格窗，查看商品名称、白金价格与杜卡德金币。</li>
+                        <li>再次点击对应扇形可停止或重新框选；两种识别互斥，切换时先停止当前识别。</li>
+                    </ol>
+                    <p class="guide-usage-note">悬浮价格窗与紫卡结果窗可拖动标题栏移动；如果快捷键没有反应，先确认识别已启动且未被其他软件占用快捷键。</p>
+                </article>
+
+                <article class="guide-usage-card reveal">
+                    <div class="guide-usage-head">
+                        <span class="guide-usage-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>悬浮球：控制台与分析工具两套菜单</h3>
+                    </div>
+                    <ol class="guide-mini-steps">
+                        <li>控制台场景：下方扇形启停脚本，左上方扇形显示/隐藏运行日志，右上方扇形返回主窗口并关闭悬浮球。</li>
+                        <li>分析工具场景：下方扇形启动 Warframe Market 识别，左上方扇形启动紫卡识别，右上方扇形返回分析工具主窗口。</li>
+                        <li>切换页面后扇形菜单会自动重建为对应场景；返回主窗口不会停止正在运行的脚本或识别。</li>
+                        <li>再次需要悬浮球时，点击标题栏火箭图标或托盘右键“显示悬浮球”即可重新呼出。</li>
+                    </ol>
+                    <p class="guide-usage-note">完整 12 步图解流程、预期反馈与速查表见下一节<a href="#floating-ball">悬浮球操作专题</a>。</p>
+                </article>
+
+                <article class="guide-usage-card reveal">
+                    <div class="guide-usage-head">
+                        <span class="guide-usage-icon" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 8h14l-1 12H6L5 8Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8V6a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <h3>主题外观、背包数据与本地文件</h3>
+                    </div>
+                    <ol class="guide-mini-steps">
+                        <li>在设置中切换主题与基础配置；其中“点击悬浮球”的收缩行为可在“设置 → 基础配置”里修改。</li>
+                        <li>背包数据用于查看当前账号相关数据展示；若数据未更新，检查网络后重新加载。</li>
+                        <li>需要迁移或备份时，复制程序目录下的 <code>data/</code> 与 <code>Scripts/</code>；排查问题时可一并提供 <code>logs/run.log</code>。</li>
+                        <li>更新版本前先关闭正在运行的脚本与识别，并备份上述目录。</li>
+                    </ol>
+                    <p class="guide-usage-note">AIR 的界面配置、宏脚本与日志均保存在本机；不要将来源不明的脚本直接放入 <code>Scripts/</code> 后运行。</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 四、悬浮球操作专题 -->
+    <section class="section section-floating-ball" id="floating-ball" aria-labelledby="floating-ball-title">
+        <div class="container">
+            <div class="section-head reveal">
+                <p class="eyebrow">04 · FLOATING BALL</p>
+                <h2 id="floating-ball-title">悬浮球操作专题：12 步走完全流程</h2>
+                <p class="section-desc">按“呼出与准备 → 展开、移动与收起 → 控制台操作 → 分析工具操作”四个阶段，说明每一步点哪里、往哪拖、会看到什么反馈。</p>
+            </div>
+
+            <div class="fb-stage-grid">
+                <article class="fb-stage reveal">
+                    <div class="fb-stage-head">
+                        <span class="fb-stage-letter">A</span>
+                        <div><h3>呼出与准备</h3><p>先找到入口，把悬浮球显示到桌面上。</p></div>
+                    </div>
+                    <ol class="fb-steps">
+                        <li>
+                            <span class="fb-no">01</span>
+                            <div><h4>点击标题栏火箭入口</h4><p>进入控制台、Warframe Market 或紫卡市场页面，点击主窗口右上角的火箭图标按钮。其他页面不显示入口，已打开的悬浮球也会自动关闭。</p><span class="fb-feedback">预期反馈：触发首次收缩选择，随后悬浮球出现在桌面。</span></div>
+                        </li>
+                        <li>
+                            <span class="fb-no">02</span>
+                            <div><h4>选择主窗口收缩方式</h4><p>首次开启会弹出选择框，点击“最小化到任务栏”或“隐藏到系统托盘”；勾选“记住选择”后下次不再询问，之后可在“设置 → 基础配置 → 点击悬浮球”修改。</p><span class="fb-feedback">预期反馈：主窗口立即按所选方式收缩，悬浮球显示在桌面。</span></div>
+                        </li>
+                        <li>
+                            <span class="fb-no">03</span>
+                            <div><h4>看懂中心球状态</h4><p>悬浮球默认位于桌面右侧，可拖动到顺手位置。<strong>蓝色中心</strong>表示待机；<strong>绿色中心</strong>表示脚本正在运行，或市场/紫卡识别正在监听、识别中。</p><span class="fb-feedback">接下来：单击中心圆展开菜单；长按约 0.25 秒后拖动可移动位置。</span></div>
+                        </li>
+                    </ol>
+                </article>
+
+                <article class="fb-stage reveal">
+                    <div class="fb-stage-head">
+                        <span class="fb-stage-letter">B</span>
+                        <div><h3>展开、移动、收起与隐藏</h3><p>掌握菜单展开、拖拽移动以及所有收起/隐藏/重开路径。</p></div>
+                    </div>
+                    <ol class="fb-steps">
+                        <li>
+                            <span class="fb-no">04</span>
+                            <div><h4>单击中心圆，展开扇形菜单</h4><p>短按中心圆后松开，3 个扇形按钮由内向外依次展开，每个扇区中央显示功能图标。</p><span class="fb-feedback">预期反馈：出现 3 个扇形按钮；再次单击中心圆或点击菜单外空白处即可收起。</span></div>
+                        </li>
+                        <li>
+                            <span class="fb-no">05</span>
+                            <div><h4>长按约 0.25 秒后拖动位置</h4><p>按住中心圆约 0.25 秒，等中心出现拖动指示后保持按住并拖到目标位置，再松开鼠标。未满 0.25 秒就移动会取消长按，不会误触菜单。</p><span class="fb-feedback">预期反馈：悬浮球跟随鼠标移动，松手后固定在新位置。</span></div>
+                        </li>
+                        <li>
+                            <span class="fb-no">06</span>
+                            <div><h4>收起、隐藏与重新呼出</h4><p>只收起菜单：再次单击中心圆，或点击菜单外部空白处，球仍保留。隐藏并恢复主窗口：点击右上方“返回主窗口并关闭悬浮球”或分析工具场景的“返回分析工具主窗口”，脚本继续运行。重新呼出：点击标题栏火箭按钮，或托盘右键“显示悬浮球”。</p><span class="fb-feedback">预期反馈：收起菜单仅隐藏扇形；返回扇形会恢复主窗口并关闭悬浮球。</span></div>
+                        </li>
+                    </ol>
+                </article>
+
+                <article class="fb-stage reveal">
+                    <div class="fb-stage-head">
+                        <span class="fb-stage-letter">C</span>
+                        <div><h3>控制台场景菜单操作</h3><p>3 个扇形：启停脚本 / 运行日志 / 返回主窗口。</p></div>
+                    </div>
+                    <ol class="fb-steps">
+                        <li>
+                            <span class="fb-no">07</span>
+                            <div><h4>启动 / 停止脚本</h4><p>点击扇形菜单下方的播放/停止图标，等同控制台“启动/关闭”按钮，无需切回主窗口。</p><span class="fb-feedback">预期反馈：中心变绿、图标变为停止方块；再次点击同一扇形停止，中心恢复蓝色。</span></div>
+                        </li>
+                        <li>
+                            <span class="fb-no">08</span>
+                            <div><h4>显示 / 隐藏运行日志</h4><p>点击扇形菜单左上方的编辑样式图标，弹出悬浮日志窗，实时显示最新运行记录；拖动标题栏可移动，点右上角“×”关闭。</p><span class="fb-feedback">预期反馈：日志窗出现/隐藏；隐藏日志不影响宏继续运行，再次点击扇形也可切换。</span></div>
+                        </li>
+                        <li>
+                            <span class="fb-no">09</span>
+                            <div><h4>返回主窗口</h4><p>点击扇形菜单右上方的收缩图标，收起菜单与悬浮球，主窗口回到前台。也可再次点击标题栏火箭按钮关闭。</p><span class="fb-feedback">预期反馈：界面收起，但正在运行的脚本和识别不会停止。</span></div>
+                        </li>
+                    </ol>
+                </article>
+
+                <article class="fb-stage reveal">
+                    <div class="fb-stage-head">
+                        <span class="fb-stage-letter">D</span>
+                        <div><h3>分析工具场景菜单操作</h3><p>Warframe Market / 紫卡市场页面自动切换为分析工具菜单。</p></div>
+                    </div>
+                    <ol class="fb-steps">
+                        <li>
+                            <span class="fb-no">10</span>
+                            <div><h4>两种场景菜单对照</h4><p>控制台场景：右上方“返回主窗口并关闭悬浮球”、下方“启动/停止脚本”、左上方“显示/隐藏运行日志”。分析工具场景：右上方“返回分析工具主窗口”、下方“启动 Warframe Market 识别”、左上方“启动紫卡识别”。切换到对应页面后，扇形菜单会自动重建。</p><span class="fb-feedback">操作前先确认当前所在页面，避免按错场景的扇形按钮。</span></div>
+                        </li>
+                        <li>
+                            <span class="fb-no">11</span>
+                            <div><h4>启动 Warframe Market 识别</h4><p>点击分析工具菜单下方扇形（店铺图标）→ 按提示框选物品名称区域并保存，自动开始监听 → 按市场查询快捷键（默认 F8）→ 弹出悬浮价格窗。</p><span class="fb-feedback">预期反馈：显示商品名称、白金价格与杜卡德金币；再次点击市场扇形可停止/重新框选，与紫卡识别互斥。</span></div>
+                        </li>
+                        <li>
+                            <span class="fb-no">12</span>
+                            <div><h4>启动紫卡识别</h4><p>点击分析工具菜单左上方扇形（列表图标）→ 按提示框选紫卡属性区域并保存，自动开始监听 → 按紫卡识别快捷键（默认 F9）→ 弹出紫卡分析结果窗。</p><span class="fb-feedback">预期反馈：显示武器、评级、词条区间占比与分析建议；再次点击紫卡扇形可停止/重新框选，与市场识别互斥。</span></div>
+                        </li>
+                    </ol>
+                </article>
+            </div>
+
+            <div class="guide-table-wrap reveal">
+                <div class="guide-table-head">
+                    <h3>悬浮球操作速查表</h3>
+                    <p>忘记某个动作怎么做时，直接查这一张表。</p>
+                </div>
+                <div class="guide-table-scroll">
+                    <table class="guide-table">
+                        <thead>
+                            <tr><th scope="col">我想…</th><th scope="col">操作方式</th><th scope="col">预期反馈</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>呼出悬浮球</td><td>控制台 / Warframe Market / 紫卡市场 → 标题栏右上角点击火箭图标（首次选择收缩方式）</td><td>主窗口收缩，桌面右侧出现悬浮球</td></tr>
+                            <tr><td>展开菜单</td><td>单击悬浮球中心圆后松开</td><td>扇形菜单依次展开 3 个功能</td></tr>
+                            <tr><td>移动位置</td><td>按住中心圆约 0.25 秒，出现拖动指示后拖动并松手</td><td>悬浮球跟随移动并固定在新位置</td></tr>
+                            <tr><td>收起菜单</td><td>再次单击中心圆，或点击菜单外空白处</td><td>扇形收起，悬浮球保留</td></tr>
+                            <tr><td>隐藏并回主窗口</td><td>点击右上方“返回主窗口并关闭悬浮球”/“返回分析工具主窗口”</td><td>主窗口恢复，悬浮球关闭，脚本继续运行</td></tr>
+                            <tr><td>重新呼出</td><td>再次点击标题栏火箭按钮，或托盘右键“显示悬浮球”</td><td>悬浮球重新出现</td></tr>
+                            <tr><td>启动 / 停止脚本</td><td>控制台场景点击下方播放/停止扇形</td><td>中心变绿、图标变停止；再点停止</td></tr>
+                            <tr><td>显示 / 隐藏日志</td><td>控制台场景点击左上方编辑扇形</td><td>悬浮日志窗出现/隐藏，实时刷新</td></tr>
+                            <tr><td>市场识别查价</td><td>分析工具场景点击下方店铺扇形 → 框选区域保存 → 按 F8 弹出悬浮价格窗；再点扇形停止</td><td>显示商品名称、白金价格与杜卡德金币</td></tr>
+                            <tr><td>紫卡识别分析</td><td>分析工具场景点击左上方列表扇形 → 框选属性区域保存 → 按 F9 弹出紫卡分析结果窗</td><td>显示武器、评级、词条区间占比与建议</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 五、常见问题 -->
+    <section class="section section-faq section-guide-faq" id="faq" aria-labelledby="faq-title">
+        <div class="container faq-wrap">
+            <div class="section-head reveal">
+                <p class="eyebrow">05 · FAQ</p>
+                <h2 id="faq-title">常见问题解答</h2>
+                <p class="section-desc">汇总安装、首次启动、宏脚本、悬浮球、市场查价、数据安全与更新等高频问题。输入关键词可快速筛选。</p>
+            </div>
+
+            <div class="faq-toolbar reveal">
+                <label class="faq-search" for="faq-search">
+                    <span class="sr-only">搜索常见问题</span>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <input id="faq-search" type="search" placeholder="搜索问题关键词，例如：悬浮球、F8、安装、备份…" autocomplete="off">
+                </label>
+                <div class="faq-toolbar-actions">
+                    <button class="btn btn-sm btn-ghost" id="faq-expand" type="button">展开全部</button>
+                    <button class="btn btn-sm btn-ghost" id="faq-collapse" type="button">收起全部</button>
+                </div>
+            </div>
+            <p class="faq-result-count" id="faq-result-count" aria-live="polite"></p>
+
+            <div class="faq-list reveal" id="faq-list">
+                <details id="faq-free">
+                    <summary><span>安装与运行：AIR 是免费的吗？支持哪些系统？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>AIR 桌面端可免费下载使用，核心功能均在本地运行；支持 Windows 10 / Windows 11 64 位系统，依赖 WebView2 运行时（Windows 11 通常已内置）。若后续推出增值服务，会在官网提前公示。</p></div>
+                </details>
+                <details id="faq-first-notice">
+                    <summary><span>首次启动时提示阅读用户须知，必须同意吗？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>是。首次启动会展示《用户须知与免责声明》，需要滚动阅读到底部后才能点击“已阅读并同意”进入程序；点击“拒绝”会直接退出。同意结果保存在本机，之后启动不再重复弹出。</p></div>
+                </details>
+                <details id="faq-first-guide">
+                    <summary><span>首次启动的功能操作指南可以跳过吗？以后还能看吗？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>可以在阅读后点击底部“我已了解”关闭，指南不会强制停留；关闭后不会在后续启动时重复自动弹出，仍可在程序内的“关于我们”或本页操作指南中随时查看。</p></div>
+                </details>
+                <details id="faq-install-icon">
+                    <summary><span>安装后桌面/开始菜单图标不正常，或被杀毒软件提示风险怎么办？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>请确认安装包来自本页面或项目仓库，并核对下载区的 SHA-256 校验值。首次运行若遇到 Windows SmartScreen 提示，点击“更多信息 → 仍要运行”即可；如安全软件拦截，请将安装目录加入信任区，不要从第三方未知渠道下载。</p></div>
+                </details>
+                <details id="faq-first-use">
+                    <summary><span>第一次使用应该如何开始？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>安装后先确认游戏分辨率与界面缩放，点击“添加区域”框选识别范围，再打开宏编辑器新建或导入脚本；保存后设置热键或自动模式即可启动。更完整的步骤见本页<a href="#quick-start">使用步骤</a>。</p></div>
+                </details>
+                <details id="faq-ocr">
+                    <summary><span>OCR 识别区域怎么框选更准确？识别不到文字怎么办？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>框选范围只保留目标文字，避免包含动态特效与相邻按钮；保持游戏分辨率、缩放比例与窗口可见状态不变。切换分辨率后重新检查区域。若仍识别不准，可放大界面文字或缩小框选范围，并用单次识别确认结果后再让宏引用。</p></div>
+                </details>
+                <details id="faq-backup">
+                    <summary><span>可以导入已有宏或备份配置吗？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>支持导入 <code>.txt</code> 宏文件。配置与宏分别保存在程序目录的 <code>data/</code> 与 <code>Scripts/</code> 文件夹，可直接备份、迁移；排查问题时可一并保留 <code>logs/run.log</code>。</p></div>
+                </details>
+                <details id="faq-hotkey">
+                    <summary><span>宏脚本保存成功，但按热键没有反应怎么办？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>先确认脚本语法检查通过、状态为“就绪”，且已绑定热键并选择正确的触发方式；再检查快捷键是否被系统、输入法或其他软件占用。若脚本在运行但没有继续动作，请查看运行日志与识别区域结果。</p></div>
+                </details>
+                <details id="faq-floating-ball">
+                    <summary><span>悬浮球找不到、关闭后如何重新呼出？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>悬浮球入口仅在控制台、Warframe Market 或紫卡市场页面显示：点击主窗口右上角火箭图标即可呼出，首次会询问收缩方式。关闭后可再次点击火箭图标，或右键系统托盘图标选择“显示悬浮球”。</p></div>
+                </details>
+                <details id="faq-market">
+                    <summary><span>市场查价 F8 与紫卡识别 F9 没有弹窗怎么办？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>请先在悬浮球的分析工具菜单中点击对应扇形启动识别，并按提示完成区域框选保存；市场识别与紫卡识别互斥，切换前需要先停止当前识别。同时确认 F8 / F9 未被其他软件占用，并保持目标界面可见。</p></div>
+                </details>
+                <details id="faq-cloud">
+                    <summary><span>我的截图、区域配置和宏脚本会上传到云端吗？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>不会。识别区域、宏脚本、配置与日志默认保存在本机；只有使用在线世界状态、赏金轮换或市场行情时，才会访问对应的公开数据接口，无需注册账号。</p></div>
+                </details>
+                <details id="faq-fairplay">
+                    <summary><span>使用 AIR 是否会影响游戏公平性或违反规则？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>AIR 是独立第三方桌面辅助工具，不修改游戏文件、不注入游戏进程。请遵守游戏服务条款与社区规范，理性使用；AIR 与 Digital Extremes 等公司无隶属关系，所有使用风险由用户自行承担。</p></div>
+                </details>
+                <details id="faq-update">
+                    <summary><span>如何更新 AIR？更新前需要做什么？</span><span class="faq-icon" aria-hidden="true"></span></summary>
+                    <div class="faq-answer"><p>从本页面或项目仓库下载最新安装包覆盖安装即可。更新前请先停止正在运行的脚本与识别，并备份 <code>data/</code> 与 <code>Scripts/</code> 文件夹。若更新后出现异常，可回看 <code>logs/run.log</code> 并在<a href="https://github.com/shang0306/AIR-H5/issues" target="_blank" rel="noopener">项目仓库 Issues</a>反馈。</p></div>
+                </details>
+            </div>
+
+            <div class="faq-empty" id="faq-empty" hidden>
+                <h3>没有找到匹配的问题</h3>
+                <p>试试更短的关键词（如“悬浮球”“F8”“备份”），或直接查看<a href="https://github.com/shang0306/AIR-H5/issues" target="_blank" rel="noopener">项目仓库 Issues</a>。</p>
+                <button class="btn btn-sm btn-ghost" id="faq-reset" type="button">清空搜索</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 六、进阶资源 -->
+    <section class="section section-guide-advanced" id="advanced" aria-labelledby="advanced-title">
+        <div class="container">
+            <div class="guide-cta reveal">
+                <div class="guide-cta-copy">
+                    <p class="eyebrow eyebrow-light">NEXT STEP</p>
+                    <h2 id="advanced-title">准备好开始了吗？</h2>
+                    <p>下载 AIR 实践操作指南中的步骤；需要自行编写自动化脚本时，可前往 API 文档查看 36 个公开函数命令与可直接复制的示例。</p>
+                </div>
+                <div class="guide-cta-actions">
+                    <a class="btn btn-primary btn-lg" href="downloads/AIR-Setup-1.0.0.exe" download>下载 AIR 安装包</a>
+                    <a class="btn btn-ghost btn-lg" href="api.html">打开 API 文档 <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="AIR 首页">
+                <img src="assets/logo.png" width="34" height="34" alt="" class="brand-logo">
+                <span class="brand-text">AIR<small>Warframe 智能桌面助手</small></span>
+            </a>
+            <p>把 OCR 识别、宏脚本、赏金轮换、紫卡分析与市场交易，放进一个本地运行、清爽好用的桌面工作台。</p>
+        </div>
+        <nav class="footer-col" aria-label="页脚导航">
+            <h3>产品</h3>
+            <a href="index.html#features">核心功能</a>
+            <a href="index.html#advantages">产品优势</a>
+            <a href="guide.html">操作指南</a>
+            <a href="index.html#download">下载安装</a>
+        </nav>
+        <nav class="footer-col" aria-label="帮助与支持">
+            <h3>支持</h3>
+            <a href="guide.html">操作指南</a>
+            <a href="api.html">宏脚本 API 文档</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="https://github.com/shang0306/AIR-H5/issues" target="_blank" rel="noopener">问题反馈</a>
+        </nav>
+    </div>
+    <div class="container footer-bottom">
+        <span>© <span id="year">2026</span> AIR. All rights reserved.</span>
+        <span>独立第三方工具 · 请遵守游戏服务条款与社区规范</span>
+    </div>
+</footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="返回顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/main.js" defer></script>
+<script src="js/guide.js" defer></script>
+</body>
+</html>

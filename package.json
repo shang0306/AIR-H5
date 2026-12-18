@@ -1,0 +1,14 @@
+{
+  "name": "air-h5",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AIR Warframe 智能桌面助手官网静态站点（适配 GitHub Pages 项目子路径）",
+  "scripts": {
+    "build": "node tools/build-pages.mjs",
+    "verify": "node tools/build-pages.mjs",
+    "preview": "node tools/preview.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

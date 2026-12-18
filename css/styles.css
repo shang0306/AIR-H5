@@ -1582,3 +1582,45 @@ body.nav-open .to-top { opacity: 0; visibility: hidden; }
     .js .reveal { opacity: 1; transform: none; }
     .mock-float { animation: none; }
 }
+
+
+/* ---------- 操作指南入口（首页引导条） ---------- */
+.section-guide-entry { padding-top: clamp(44px, 6vw, 76px); }
+.guide-band-links {
+    display: flex;
+    flex-direction: column;
+    padding: 6px 10px 12px;
+}
+.guide-band-links a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: #d9f5ef;
+    font-size: 0.84rem;
+    transition: color var(--dur) ease, background-color var(--dur) ease;
+}
+.guide-band-links a:last-child { border-bottom: 0; }
+.guide-band-links a:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+.guide-band-links a span {
+    flex: 0 0 auto;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: #8fe9dc;
+}
+.guide-band-links a strong { font-weight: 650; white-space: nowrap; }
+.guide-band-links a em {
+    margin-left: auto;
+    color: rgba(217, 245, 239, 0.6);
+    font-size: 0.74rem;
+    font-style: normal;
+    text-align: right;
+}
+@media (max-width: 700px) {
+    .section-guide-entry { padding-top: 40px; }
+    .guide-band-links a { flex-wrap: wrap; gap: 2px 10px; }
+    .guide-band-links a em { flex: 1 1 100%; margin-left: 0; padding-left: 26px; text-align: left; }
+}
