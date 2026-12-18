@@ -239,11 +239,12 @@
             copyText(text).then(function (ok) {
                 if (ok) {
                     var original = btn.textContent;
+                    var copyLabel = btn.getAttribute('data-copy-label') || '内容';
                     btn.textContent = '已复制';
-                    showToast('已复制邮箱：' + text);
+                    showToast('已复制' + copyLabel + '：' + text);
                     window.setTimeout(function () { btn.textContent = original; }, 1600);
                 } else {
-                    showToast('复制失败，请手动选择邮箱复制');
+                    showToast('复制失败，请手动选择内容复制');
                 }
             });
         });

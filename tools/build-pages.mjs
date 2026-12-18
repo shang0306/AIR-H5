@@ -6,9 +6,8 @@
    - 部署输出目录：仓库根目录（对应 GitHub Pages 分支部署 / (root)）
    - 所有页面资源均使用相对路径，自动适配 https://<user>.github.io/AIR-H5/
    本脚本执行“构建校验”：检查产物完整性、静态资源路径、
-   页面入口、.nojekyll、操作指南模块与下载包 SHA-256。
+   页面入口、.nojekyll、操作指南模块与下载包文件完整性。
    ============================================================ */
-import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -174,18 +173,13 @@ if (!index.includes('id="guide-entry"')) {
 }
 pass('操作指南模块完整：功能说明 / 使用步骤 / 悬浮球专题 / FAQ / 首页与 API 页入口');
 
-// 检查下载包 SHA-256 与页面展示一致
+// 检查下载安装包文件可用性
 const exePath = path.join(OUT_DIR, 'downloads', 'AIR-Setup-1.0.0.exe');
 if (existsSync(exePath) && statSync(exePath).size > 0) {
-    const hash = createHash('sha256').update(readFileSync(exePath)).digest('hex');
-    const shown = (index.match(/SHA-256<br>([a-f0-9]{64})/i) || [])[1];
-    if (shown && shown.toLowerCase() !== hash) {
-        fail(`index.html 展示的 SHA-256 (${shown}) 与实际安装包 (${hash}) 不一致`);
-    } else if (shown) {
-        pass(`下载安装包 SHA-256 已校验一致：${hash}`);
-    } else {
-        warn('index.html 中未找到 SHA-256 展示，跳过校验值比对');
-    }
+    const sizeMB = (statSync(exePath).size / 1024 / 1024).toFixed(2);
+    pass(`下载安装包文件可用（${sizeMB} MB）`);
+} else {
+    fail('下载安装包 downloads/AIR-Setup-1.0.0.exe 缺失或为空');
 }
 
 // 输出结果

@@ -743,3 +743,56 @@
     .guide-cta-actions .btn { width: 100%; }
     .guide-hero-facts strong { font-size: 1.05rem; }
 }
+
+/* ---------- 指南下载指引模块 ---------- */
+.guide-download-box {
+    margin-top: 16px;
+    padding: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(15, 148, 144, 0.18);
+    background: linear-gradient(145deg, rgba(116, 235, 213, 0.1), rgba(255, 255, 255, 0.92));
+}
+.guide-download-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.guide-download-options .btn {
+    flex: 1 1 200px;
+    justify-content: center;
+}
+.guide-download-guide {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed rgba(15, 148, 144, 0.2);
+}
+.guide-download-guide p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.75;
+}
+.guide-download-guide p + p { margin-top: 6px; }
+.guide-download-guide strong { color: var(--ink-2); }
+.guide-download-guide code {
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--surface-muted);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+    font-size: 0.84em;
+}
+.guide-download-guide a {
+    color: var(--teal-strong);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: rgba(15, 148, 144, 0.35);
+    text-underline-offset: 3px;
+    word-break: break-all;
+}
+.guide-download-guide a:hover { text-decoration-color: currentColor; }
+@media (max-width: 520px) {
+    .guide-download-box { padding: 13px; }
+    .guide-download-options { flex-direction: column; }
+    .guide-download-options .btn { width: 100%; flex: 1 1 auto; }
+}

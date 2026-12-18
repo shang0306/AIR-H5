@@ -1243,28 +1243,6 @@ h2 {
     font-size: 0.75rem;
     line-height: 1.65;
 }
-.hash-details { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 8px; }
-.hash-details summary {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    color: var(--teal-strong);
-    font-size: 0.8rem;
-    font-weight: 650;
-    cursor: pointer;
-    touch-action: manipulation;
-}
-.hash-details code {
-    display: block;
-    padding: 9px 10px;
-    border-radius: 9px;
-    background: var(--surface-muted);
-    color: var(--muted);
-    font-size: 0.7rem;
-    line-height: 1.65;
-    word-break: break-all;
-}
-
 /* FAQ */
 .section-faq { background: var(--bg); }
 .faq-wrap { max-width: 860px; }
@@ -1862,4 +1840,109 @@ body.nav-open .to-top { opacity: 0; visibility: hidden; }
     .header-download { width: 44px; padding: 0; }
     .header-lanzou { width: 44px; padding: 0; }
     .download-mirror-tip { padding: 11px 12px; font-size: 0.8rem; }
+}
+
+/* ---------- 关于我们 · 官方联系渠道 ---------- */
+.about-contact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: clamp(20px, 3vw, 36px);
+    align-items: center;
+    margin-top: clamp(24px, 3.5vw, 36px);
+    padding: clamp(22px, 3.5vw, 36px);
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, var(--teal-deep) 0%, #0b5955 100%);
+    color: #fff;
+    box-shadow: var(--shadow-md);
+}
+.about-contact .eyebrow {
+    margin: 0 0 10px;
+    color: var(--mint);
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+}
+.about-contact h3 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.25rem, 2vw, 1.55rem);
+    line-height: 1.35;
+}
+.about-contact-copy p:not(.eyebrow) {
+    margin: 10px 0 0;
+    max-width: 440px;
+    color: rgba(217, 239, 235, 0.78);
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+.about-contact-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.about-contact-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    min-width: 0;
+    padding: 16px 16px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+}
+.about-contact-label {
+    color: rgba(217, 239, 235, 0.7);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: 0.08em;
+}
+.about-contact-value {
+    display: block;
+    max-width: 100%;
+    color: #fff;
+    font-size: clamp(0.95rem, 1.5vw, 1.08rem);
+    font-weight: 700;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+a.about-contact-value {
+    text-decoration: none;
+    transition: color var(--dur) ease, opacity var(--dur) ease;
+}
+a.about-contact-value:hover { color: var(--mint); }
+.about-contact-copy-btn {
+    margin-top: 4px;
+    min-height: 32px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-family: inherit;
+    font-size: 0.76rem;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background-color var(--dur) ease, border-color var(--dur) ease, color var(--dur) ease;
+    touch-action: manipulation;
+}
+.about-contact-copy-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.48);
+}
+.about-contact-copy-btn:focus-visible {
+    outline: 2px solid var(--mint);
+    outline-offset: 2px;
+}
+@media (max-width: 980px) {
+    .about-contact { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .about-contact { padding: 20px 18px; }
+    .about-contact-list { grid-template-columns: 1fr; }
+    .about-contact-item { padding: 14px; }
+    .about-contact-copy-btn { min-height: 40px; padding: 7px 13px; }
 }
