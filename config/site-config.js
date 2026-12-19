@@ -19,13 +19,13 @@ window.AIR_SITE_CONFIG = {
         size: '17.5 MB',
         sizeBytes: 18373072,
         official: {
-            url: 'files/AIR-Setup-1.0.0.exe',
+            url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AIR-Setup-1.0.0.exe?expire_at=1797690211&er_sign=ebcca579709b25f8c9df39d906e2b9ac',
             label: '官网下载',
             openInNewTab: true
         },
         lanzou: {
-            url: 'https://wwbgx.lanzouw.com/iDD2r4k8w3ib',
-            password: '67xe',
+            url: 'https://wwbgx.lanzouw.com/iyEbP4k97bda',
+            password: '4x7b',
             label: '蓝奏云下载',
             badgePrefix: '密码'
         },
