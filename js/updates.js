@@ -70,7 +70,7 @@
             ' data-lanzou-download' + lanzouOverrideAttrs + '>' +
             cloudIcon() + '蓝奏云下载此版本</a>';
 
-        return '<article class="update-card' + (isLatest ? ' is-latest' : '') + '" id="update-' + escapeHTML(record.id) + '" data-update-id="' + escapeHTML(record.id) + '">' +
+        return '<article class="update-card' + (isLatest ? ' is-latest' : '') + '">' +
             '<div class="update-card-head">' +
                 '<div class="update-version-group">' +
                     '<span class="update-version">' + escapeHTML(record.version) + '</span>' +
@@ -99,10 +99,7 @@
         if (latestEl) { latestEl.textContent = updates.length ? updates[0].version : '—'; }
         if (latestDateEl) { latestDateEl.textContent = updates.length ? formatDisplayDate(updates[0].date) : '待发布'; }
         if (sourceNoteEl) {
-            var baseNote = '下载地址与蓝奏云参数统一读取 config/site-config.js，更新记录由 data/updates.json 驱动。';
-            sourceNoteEl.textContent = store.getSource() === 'local'
-                ? baseNote + '当前浏览器已应用后台管理的本地修改，导出并替换 data/updates.json 后可对全部访客生效。'
-                : baseNote + '后续新增版本只需维护配置文件，无需修改页面代码。';
+            sourceNoteEl.textContent = '更新记录随版本发布持续更新，按发布时间从新到旧展示。';
         }
         if (!updates.length) {
             listEl.innerHTML = '<div class="updates-empty">' +
@@ -110,7 +107,7 @@
                 '<svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 8v5m0 3.2v.3M10.3 4.2 3.5 16.4A1.8 1.8 0 0 0 5 19h14a1.8 1.8 0 0 0 1.5-2.6L13.7 4.2a1.9 1.9 0 0 0-3.4 0Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
                 '</div>' +
                 '<h2>暂无更新记录</h2>' +
-                '<p>你可以前往 <a href="admin-updates.html">更新管理后台</a> 新增第一条版本更新记录，或在 <code>data/updates.json</code> 中配置版本数据。</p>' +
+                '<p>暂无版本更新记录，敬请期待后续版本。</p>' +
                 '</div>';
             return;
         }

@@ -29,7 +29,6 @@ const requiredFiles = [
     'api.html',
     'guide.html',
     'updates.html',
-    'admin-updates.html',
     'css/styles.css',
     'css/api.css',
     'css/guide.css',
@@ -39,7 +38,6 @@ const requiredFiles = [
     'js/guide.js',
     'js/updates-store.js',
     'js/updates.js',
-    'js/admin-updates.js',
     'config/site-config.js',
     'data/updates.json',
     'assets/logo.png',
@@ -112,7 +110,7 @@ function auditHtml(rel) {
 }
 
 const htmlCache = {};
-for (const rel of ['index.html', 'api.html', 'guide.html', 'updates.html', 'admin-updates.html']) {
+for (const rel of ['index.html', 'api.html', 'guide.html', 'updates.html']) {
     htmlCache[rel] = auditHtml(rel);
 }
 
@@ -134,7 +132,7 @@ for (const rel of ['css/styles.css', 'css/api.css', 'css/guide.css', 'css/update
 }
 
 // 检查 GitHub Pages 绝对地址元数据与旧域名残留
-for (const rel of ['index.html', 'api.html', 'guide.html', 'updates.html', 'admin-updates.html']) {
+for (const rel of ['index.html', 'api.html', 'guide.html', 'updates.html']) {
     const full = path.join(OUT_DIR, rel);
     if (!existsSync(full)) { continue; }
     const content = readFileSync(full, 'utf8');
@@ -181,14 +179,10 @@ if (!index.includes('id="guide-entry"')) {
 }
 pass('操作指南模块完整：功能说明 / 使用步骤 / 悬浮球专题 / FAQ / 首页与 API 页入口');
 
-// 检查更新历史模块与配置数据
+// 检查更新历史模块与配置数据（公开前端模块，不含后台管理入口）
 const updatesHtml = htmlCache['updates.html'] || '';
-const adminHtml = htmlCache['admin-updates.html'] || '';
 if (!updatesHtml.includes('id="updates-list"') || !updatesHtml.includes('js/updates-store.js') || !updatesHtml.includes('js/updates.js')) {
     fail('updates.html 缺少更新历史模块容器或未加载 updates-store.js / updates.js');
-}
-if (!adminHtml.includes('id="update-form"') || !adminHtml.includes('js/admin-updates.js') || !adminHtml.includes('js/updates-store.js')) {
-    fail('admin-updates.html 缺少后台管理表单或未加载 admin-updates.js / updates-store.js');
 }
 for (const rel of ['index.html', 'api.html', 'guide.html']) {
     if (!(htmlCache[rel] || '').includes('updates.html')) {
@@ -219,7 +213,7 @@ if (updatesConfig) {
         }
     }
 }
-pass('更新历史模块完整：公开展示页 / 后台管理 / data/updates.json 配置 / 全站入口（下载参数统一继承 config/site-config.js）');
+pass('更新历史模块完整：公开展示页 / data/updates.json 配置 / 全站入口（下载参数统一继承 config/site-config.js）');
 
 // 检查统一下载配置文件（config/site-config.js）
 const downloadConfigPath = path.join(OUT_DIR, 'config', 'site-config.js');
@@ -261,7 +255,7 @@ if (siteConfig) {
 }
 
 // 所有页面必须优先加载统一配置文件
-const pages = ['index.html', 'api.html', 'guide.html', 'updates.html', 'admin-updates.html'];
+const pages = ['index.html', 'api.html', 'guide.html', 'updates.html'];
 for (const rel of pages) {
     const html = htmlCache[rel] || '';
     const cfgIdx = html.indexOf('config/site-config.js');
@@ -272,15 +266,15 @@ for (const rel of pages) {
         fail(`${rel} 的 config/site-config.js 必须在 js/main.js 之前加载`);
     }
 }
-pass('五个页面均已在业务脚本前加载 config/site-config.js');
+pass('四个公开页面均已在业务脚本前加载 config/site-config.js');
 
 // 禁止残留内置 downloads 目录与业务文件硬编码下载参数
 if (existsSync(path.join(OUT_DIR, 'downloads'))) {
     fail('仍存在已废弃的内置 downloads 目录，请删除后重试');
 }
 const auditedFiles = [
-    'index.html', 'api.html', 'guide.html', 'updates.html', 'admin-updates.html',
-    'js/main.js', 'js/updates-store.js', 'js/updates.js', 'js/admin-updates.js', 'js/guide.js',
+    'index.html', 'api.html', 'guide.html', 'updates.html',
+    'js/main.js', 'js/updates-store.js', 'js/updates.js', 'js/guide.js',
     'data/updates.json', 'css/styles.css', 'css/updates.css'
 ];
 const forbiddenTokens = ['downloads/AIR-Setup', '67xe', 'iDD2r4k8w3ib', 'imVip4k6bnlg', 'env-00jy77igk5c6'];
@@ -294,6 +288,52 @@ for (const rel of auditedFiles) {
     }
 }
 pass('无内置 downloads 残留：下载与蓝奏云参数仅保存在 config/site-config.js');
+
+// 检查当前版本更新数据完整性并与当前版本号一致
+if (updatesConfig && Array.isArray(updatesConfig.updates) && updatesConfig.updates.length && siteConfig) {
+    const latest = updatesConfig.updates.slice().sort((a, b) => {
+        if (a.date !== b.date) { return String(b.date).localeCompare(String(a.date)); }
+        return String(b.version || '').localeCompare(String(a.version || ''));
+    })[0];
+    const currentVersion = String((siteConfig.download && siteConfig.download.version) || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(latest.date || ''))) {
+        fail('当前版本更新记录缺少有效的发布时间（YYYY-MM-DD）');
+    }
+    if (!String(latest.version || '').trim().toLowerCase().startsWith('v')) {
+        fail('当前版本更新记录的版本号格式应为 vX.Y.Z');
+    }
+    if (currentVersion && String(latest.version).trim().toLowerCase() !== currentVersion.toLowerCase()) {
+        fail(`data/updates.json 最新版本号（${latest.version}）与当前版本号（${currentVersion}）不一致`);
+    }
+    if (!String(latest.title || '').trim() || !Array.isArray(latest.changes) || !latest.changes.length) {
+        fail('当前版本更新记录缺少标题或更新内容详情');
+    }
+    pass(`当前版本更新数据完整匹配：${latest.version} / 发布时间 ${latest.date} / 更新内容 ${latest.changes.length} 条`);
+}
+
+// 检查公开页面与管理后台彻底隔离：无后台入口，且 .gitignore 忽略管理端文件
+const adminForbiddenInPublic = ['admin-updates', '后台管理', '管理更新记录', '更新管理'];
+for (const rel of ['index.html', 'api.html', 'guide.html', 'updates.html', 'js/main.js', 'js/updates-store.js', 'js/updates.js']) {
+    const full = path.join(OUT_DIR, rel);
+    if (!existsSync(full)) { continue; }
+    const content = readFileSync(full, 'utf8');
+    const hit = adminForbiddenInPublic.find((token) => content.includes(token));
+    if (hit) {
+        fail(`${rel} 公开页面/脚本中仍包含管理后台专属信息（${hit}）`);
+    }
+}
+const gitignorePath = path.join(OUT_DIR, '.gitignore');
+const requiredIgnoreEntries = ['/admin-updates.html', '/js/admin-updates.js', '/js/admin-store.js', '/css/admin-updates.css', '/admin/'];
+if (!existsSync(gitignorePath)) {
+    fail('缺少 .gitignore，管理后台文件可能被提交到 Git 仓库');
+} else {
+    const ignoreContent = readFileSync(gitignorePath, 'utf8');
+    const missingIgnore = requiredIgnoreEntries.filter((entry) => !ignoreContent.includes(entry));
+    if (missingIgnore.length) {
+        fail(`.gitignore 缺少管理后台忽略项：${missingIgnore.join(', ')}`);
+    }
+}
+pass('公开历史记录模块无后台专属入口/标识，管理后台文件已配置 .gitignore 隔离');
 
 // 输出结果
 console.log('==============================================');
