@@ -6,7 +6,7 @@
    - download.filename            安装包文件名
    - download.size                安装包展示大小（如 16.3 MB，页面统一展示为“约 16.3 MB”）
    - download.sizeBytes           安装包实际字节数（用于核对）
-   - download.official           官网下载配置（url / label / openInNewTab）
+   - download.official           官网下载配置（url 支持站内相对路径 files/xxx.exe 或 http(s) 远程地址）
    - download.lanzou             蓝奏云配置（url / password / label / badgePrefix）
    - download.notes              下载提示文案
    修改本文件并刷新页面即可全局生效，无需修改 HTML 或业务脚本。
@@ -16,10 +16,10 @@ window.AIR_SITE_CONFIG = {
     download: {
         version: 'v1.0.0',
         filename: 'AIR-Setup-1.0.0.exe',
-        size: '16.3 MB',
-        sizeBytes: 17174496,
+        size: '17.5 MB',
+        sizeBytes: 18373072,
         official: {
-            url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AIR-Setup-1.0.0.exe?expire_at=1797680005&er_sign=b0618344574df6d187d7770e0be88cc5',
+            url: 'files/AIR-Setup-1.0.0.exe',
             label: '官网下载',
             openInNewTab: true
         },

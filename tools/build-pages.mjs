@@ -233,11 +233,30 @@ if (siteConfig) {
     const dl = siteConfig.download || {};
     const official = dl.official || {};
     const lanzou = dl.lanzou || {};
-    if (!/^https?:\/\//i.test(String(official.url || ''))) {
-        fail('config/site-config.js 的 download.official.url 必须为 http(s) 下载地址');
+    const officialUrl = String(official.url || '').trim();
+    const officialRemote = /^https?:\/\//i.test(officialUrl);
+    const officialLocal = !officialRemote && /\.exe(?:[?#]|$)/i.test(officialUrl)
+        && !officialUrl.startsWith('/') && !officialUrl.includes('..');
+    if (!officialRemote && !officialLocal) {
+        fail('config/site-config.js 的 download.official.url 必须为 http(s) 下载地址或站内相对 .exe 路径');
     }
-    if (!/\.exe(?:[?#]|$)/i.test(String(official.url || ''))) {
+    if (!/\.exe(?:[?#]|$)/i.test(officialUrl)) {
         fail('config/site-config.js 的 download.official.url 未指向 .exe 安装包');
+    }
+    if (!officialRemote && officialUrl) {
+        const installTarget = path.resolve(OUT_DIR, officialUrl);
+        const installRel = path.relative(OUT_DIR, installTarget);
+        if (installRel.startsWith('..')) {
+            fail('config/site-config.js 的站内安装包路径不能指向站点根目录之外');
+        } else if (!existsSync(installTarget) || !statSync(installTarget).isFile()) {
+            fail(`站内安装包文件不存在：${officialUrl}`);
+        } else {
+            const expectedBytes = Number(dl.sizeBytes) || 0;
+            const actualBytes = statSync(installTarget).size;
+            if (expectedBytes > 0 && actualBytes !== expectedBytes) {
+                fail(`站内安装包大小 ${actualBytes} 与 download.sizeBytes=${expectedBytes} 不一致`);
+            }
+        }
     }
     if (!/^https?:\/\//i.test(String(lanzou.url || ''))) {
         fail('config/site-config.js 的 download.lanzou.url 必须为 http(s) 地址');
@@ -286,7 +305,7 @@ const auditedFiles = [
     'js/main.js', 'js/updates-store.js', 'js/updates.js', 'js/guide.js',
     'data/updates.json', 'css/styles.css', 'css/updates.css'
 ];
-const forbiddenTokens = ['downloads/AIR-Setup', '67xe', 'iDD2r4k8w3ib', 'imVip4k6bnlg', 'env-00jy77igk5c6', '11.2 MB', '11.2MB', '16.3 MB', '16.3MB'];
+const forbiddenTokens = ['downloads/AIR-Setup', '67xe', 'iDD2r4k8w3ib', 'imVip4k6bnlg', 'env-00jy77igk5c6', '11.2 MB', '11.2MB', '16.3 MB', '16.3MB', '17.5 MB', '17.5MB'];
 for (const rel of auditedFiles) {
     const full = path.join(OUT_DIR, rel);
     if (!existsSync(full)) { continue; }
