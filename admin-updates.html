@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>更新历史后台管理 · AIR Warframe 智能桌面助手</title>
+    <meta name="description" content="AIR 官网更新历史后台管理：新增、编辑、删除版本更新记录，导入导出 data/updates.json 配置文件。">
+    <meta name="keywords" content="AIR更新管理,AIR版本配置,更新历史后台">
+    <meta name="author" content="AIR Team">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0f9490">
+    <meta name="color-scheme" content="light">
+    <link rel="canonical" href="https://shang0306.github.io/AIR-H5/admin-updates.html">
+
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/logo.png">
+    <link rel="preload" as="image" href="assets/logo.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/updates.css">
+</head>
+<body class="updates-page">
+<a class="skip-link" href="#main">跳转到后台管理主要内容</a>
+
+<header class="site-header" id="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="AIR 首页">
+            <img src="assets/logo.png" width="36" height="36" alt="" class="brand-logo">
+            <span class="brand-text">AIR<small>Warframe 智能桌面助手</small></span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+            <a href="index.html#features">核心功能</a>
+            <a href="index.html#advantages">产品优势</a>
+            <a href="guide.html">操作指南</a>
+            <a href="index.html#cases">用户案例</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="index.html#about">关于我们</a>
+            <a href="updates.html">更新历史</a>
+            <a class="nav-api" href="api.html">API 文档<span class="nav-api-badge">v1.0</span></a>
+        </nav>
+
+        <div class="header-actions">
+            <div class="header-download-group">
+                <a class="btn btn-sm btn-primary header-download" aria-label="立即下载 AIR" href="index.html#download">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 19h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span>立即下载</span>
+                </a>
+                <a class="btn btn-sm btn-lanzou header-lanzou" href="#" target="_blank" rel="noopener noreferrer" data-lanzou-download aria-label="蓝奏云下载 AIR 安装包">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.58 5.6 5.6 0 0 0-10.82-1.8A4.7 4.7 0 0 0 7.5 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v5m0 0-2.2-2.2M12 16l2.2-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <span class="header-lanzou-text">蓝奏云</span>
+                </a>
+            </div>
+            <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" aria-controls="mobile-nav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<div class="mobile-nav" id="mobile-nav" aria-hidden="true">
+    <div class="mobile-nav-panel" role="dialog" aria-modal="true" aria-label="移动端导航">
+        <div class="mobile-nav-head">
+            <span class="brand">
+                <img src="assets/logo.png" width="32" height="32" alt="" class="brand-logo">
+                <span class="brand-text">AIR</span>
+            </span>
+            <button class="mobile-close" id="mobile-close" type="button" aria-label="关闭导航菜单">×</button>
+        </div>
+        <nav class="mobile-links" aria-label="移动端主导航">
+            <a href="index.html">首页</a>
+            <a href="index.html#features">核心功能</a>
+            <a href="guide.html">操作指南</a>
+            <a href="index.html#advantages">产品优势</a>
+            <a href="index.html#cases">用户案例</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="index.html#about">关于我们</a>
+            <a href="updates.html">更新历史</a>
+            <a class="mobile-api-link" href="api.html"><span>宏脚本 API 文档</span><span class="nav-api-badge">v1.0</span></a>
+            <a href="index.html#download">下载 AIR</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" data-lanzou-download>蓝奏云下载</a>
+        </nav>
+        <div class="mobile-nav-foot">
+            <p>Windows 10 / 11 · 本地运行 · v1.0.0</p>
+            <div class="mobile-download-actions">
+                <a class="btn btn-primary btn-block" href="index.html#download">获取安装包</a>
+                <a class="btn btn-lanzou btn-block" href="#" target="_blank" rel="noopener noreferrer" data-lanzou-download>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7.5 18.5h9.2a3.8 3.8 0 0 0 .4-7.58 5.6 5.6 0 0 0-10.82-1.8A4.7 4.7 0 0 0 7.5 18.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 11v5m0 0-2.2-2.2M12 16l2.2-2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    蓝奏云下载
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<main id="main">
+    <section class="updates-hero admin-hero" id="top" aria-labelledby="admin-title">
+        <div class="hero-bg" aria-hidden="true">
+            <span class="blob blob-a"></span>
+            <span class="blob blob-b"></span>
+            <span class="grid-glow"></span>
+        </div>
+        <div class="container">
+            <nav class="breadcrumb" aria-label="面包屑导航">
+                <a href="index.html">首页</a><span aria-hidden="true">/</span>
+                <a href="updates.html">更新历史</a><span aria-hidden="true">/</span>
+                <span aria-current="page">后台管理</span>
+            </nav>
+            <div class="updates-hero-copy admin-hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span>ADMIN · 更新记录管理</p>
+                <h1 id="admin-title">更新历史后台管理</h1>
+                <p class="updates-hero-lead">新增、编辑或删除软件版本更新记录。修改会立即同步到更新历史页面，并保存在当前浏览器中。</p>
+                <div class="admin-notice" role="note">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v5m0-8.2v.3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+                    <span>静态站点管理模式：下载地址与蓝奏云参数统一读取 <code>config/site-config.js</code>，更新记录默认读取 <code>data/updates.json</code>，后台修改保存在当前浏览器 <code>localStorage</code>。完成编辑后点击“导出 JSON”，用导出的文件替换仓库中的 <code>data/updates.json</code> 并部署，即可对所有访客生效；后续新增版本只需维护配置文件，无需修改页面核心代码。</span>
+                </div>
+                <div class="updates-hero-actions">
+                    <a class="btn btn-primary" href="updates.html">查看更新历史页面</a>
+                    <a class="btn btn-ghost" href="#admin-form-panel">新增更新记录</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="updates-section" aria-label="更新记录管理">
+        <div class="container">
+            <div class="admin-layout">
+                <div class="admin-panel admin-panel-sticky" id="admin-form-panel">
+                    <div class="admin-panel-head">
+                        <div>
+                            <h2 id="admin-form-title">新增更新记录</h2>
+                            <p>带 <span style="color:#c2412f">*</span> 为必填项；下载地址与蓝奏云参数默认继承 <code>config/site-config.js</code>。</p>
+                        </div>
+                        <span class="admin-count-badge" id="admin-count">共 0 条</span>
+                    </div>
+                    <form class="admin-form" id="update-form" novalidate>
+                        <input type="hidden" id="update-id" value="">
+                        <div class="admin-form-row">
+                            <div class="admin-field">
+                                <label for="update-version">版本号 <span class="req">*</span></label>
+                                <input id="update-version" name="version" type="text" placeholder="例如 v1.1.0" autocomplete="off" required>
+                            </div>
+                            <div class="admin-field">
+                                <label for="update-date">发布日期 <span class="req">*</span></label>
+                                <input id="update-date" name="date" type="date" required>
+                            </div>
+                        </div>
+                        <div class="admin-field">
+                            <label for="update-title">更新标题</label>
+                            <input id="update-title" name="title" type="text" placeholder="例如 优化悬浮球交互与识别速度" autocomplete="off">
+                        </div>
+                        <div class="admin-field">
+                            <label for="update-summary">更新摘要</label>
+                            <textarea id="update-summary" name="summary" rows="2" placeholder="用一两句话概括该版本的主要变化（选填）"></textarea>
+                        </div>
+                        <div class="admin-field">
+                            <label for="update-changes">更新内容详情 <span class="req">*</span></label>
+                            <textarea id="update-changes" name="changes" rows="5" placeholder="每行填写一条更新内容，例如：&#10;优化悬浮球拖拽与菜单交互&#10;修复市场查价偶发识别失败的问题" required></textarea>
+                            <span class="admin-field-hint">每行一条，保存时自动去除行首符号与空行。</span>
+                        </div>
+                        <div class="admin-field">
+                            <label for="update-lanzou">蓝奏云下载链接（选填覆盖）</label>
+                            <input id="update-lanzou" name="lanzouUrl" type="url" placeholder="留空继承全局配置" autocomplete="off">
+                            <span class="admin-field-hint">留空自动使用 config/site-config.js 中的蓝奏云参数；仅历史版本需要独立链接时填写。</span>
+                        </div>
+                        <div class="admin-form-row">
+                            <div class="admin-field">
+                                <label for="update-lanzou-password">蓝奏云提取码</label>
+                                <input id="update-lanzou-password" name="lanzouPassword" type="text" placeholder="留空继承全局配置" autocomplete="off">
+                            </div>
+                            <div class="admin-field">
+                                <label for="update-official">官网下载地址（选填覆盖）</label>
+                                <input id="update-official" name="officialUrl" type="text" placeholder="留空继承全局官网下载地址" autocomplete="off">
+                            </div>
+                        </div>
+                        <div class="admin-field">
+                            <label for="update-tags">版本标签（选填）</label>
+                            <input id="update-tags" name="tags" type="text" placeholder="多个标签用逗号分隔，例如 正式版, 推荐更新" autocomplete="off">
+                        </div>
+                        <p class="admin-form-message" id="admin-form-message" role="status" aria-live="polite"></p>
+                        <div class="admin-form-actions">
+                            <button class="btn btn-primary" type="submit" id="admin-save-btn">保存更新记录</button>
+                            <button class="btn btn-admin-soft" type="button" id="admin-cancel-edit" hidden>取消编辑</button>
+                            <button class="btn btn-admin-soft" type="button" id="admin-reset-form">重置表单</button>
+                        </div>
+                    </form>
+
+                    <div class="admin-tools">
+                        <button class="btn btn-admin-soft btn-sm" type="button" id="admin-export">导出 JSON</button>
+                        <label class="btn btn-admin-soft btn-sm admin-import-label" for="admin-import">
+                            导入 JSON
+                            <input class="admin-import-input" id="admin-import" type="file" accept="application/json,.json">
+                        </label>
+                        <button class="btn btn-admin-danger btn-sm" type="button" id="admin-reset-defaults">恢复默认配置</button>
+                    </div>
+                    <details class="admin-json-details">
+                        <summary>查看当前配置 JSON（可直接复制到 data/updates.json）</summary>
+                        <pre id="admin-json-preview"></pre>
+                    </details>
+                </div>
+
+                <div class="admin-panel">
+                    <div class="admin-panel-head">
+                        <div>
+                            <h2>已有更新记录</h2>
+                            <p>按发布日期从新到旧排序；可随时编辑或删除。</p>
+                        </div>
+                        <span class="admin-count-badge" id="admin-source-badge">配置数据</span>
+                    </div>
+                    <div class="admin-records" id="admin-records" aria-live="polite">
+                        <div class="admin-empty">正在加载更新记录…</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="AIR 首页">
+                <img src="assets/logo.png" width="34" height="34" alt="" class="brand-logo">
+                <span class="brand-text">AIR<small>Warframe 智能桌面助手</small></span>
+            </a>
+            <p>把 OCR 识别、宏脚本、赏金轮换、紫卡分析与市场交易，放进一个本地运行、清爽好用的桌面工作台。</p>
+        </div>
+        <nav class="footer-col" aria-label="页脚导航">
+            <h3>产品</h3>
+            <a href="index.html#features">核心功能</a>
+            <a href="index.html#advantages">产品优势</a>
+            <a href="guide.html">操作指南</a>
+            <a href="updates.html">更新历史</a>
+            <a href="index.html#download">下载安装</a>
+            <a href="#" target="_blank" rel="noopener noreferrer" data-lanzou-download>蓝奏云下载</a>
+        </nav>
+        <nav class="footer-col" aria-label="帮助与支持">
+            <h3>支持</h3>
+            <a href="guide.html">操作指南</a>
+            <a href="api.html">宏脚本 API 文档</a>
+            <a href="index.html#faq">常见问题</a>
+            <a href="https://github.com/shang0306/AIR-H5/issues" target="_blank" rel="noopener">问题反馈</a>
+            <a href="admin-updates.html">更新管理</a>
+        </nav>
+    </div>
+    <div class="container footer-bottom">
+        <span>© <span id="year">2026</span> AIR. All rights reserved.</span>
+        <span>独立第三方工具 · 请遵守游戏服务条款与社区规范</span>
+    </div>
+</footer>
+
+<div class="admin-confirm" id="admin-confirm" hidden role="dialog" aria-modal="true" aria-labelledby="admin-confirm-title">
+    <div class="admin-confirm-mask" data-admin-confirm-cancel></div>
+    <div class="admin-confirm-card">
+        <h2 id="admin-confirm-title">确认操作</h2>
+        <p id="admin-confirm-message"></p>
+        <div class="admin-confirm-actions">
+            <button class="btn btn-admin-soft" type="button" id="admin-confirm-cancel">取消</button>
+            <button class="btn btn-admin-danger" type="button" id="admin-confirm-ok">确认删除</button>
+        </div>
+    </div>
+</div>
+
+<button class="to-top" id="to-top" type="button" aria-label="返回顶部">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config/site-config.js" defer></script>
+<script src="js/main.js" defer></script>
+<script src="js/updates-store.js" defer></script>
+<script src="js/admin-updates.js" defer></script>
+</body>
+</html>

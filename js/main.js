@@ -250,11 +250,83 @@
         });
     });
 
+    /* ---------- 下载配置读取与 DOM 同步 ---------- */
+    function getDownloadConfig() {
+        var cfg = (window.AIR_SITE_CONFIG && window.AIR_SITE_CONFIG.download) || {};
+        var official = cfg.official || {};
+        var lanzou = cfg.lanzou || {};
+        return {
+            version: cfg.version || '',
+            filename: cfg.filename || '',
+            official: {
+                url: official.url || '',
+                label: official.label || '官网下载',
+                openInNewTab: official.openInNewTab !== false
+            },
+            lanzou: {
+                url: lanzou.url || '',
+                password: lanzou.password || '',
+                label: lanzou.label || '蓝奏云下载',
+                badgePrefix: lanzou.badgePrefix || '密码'
+            },
+            notes: cfg.notes || {}
+        };
+    }
+
+    function applyDownloadConfig() {
+        var cfg = getDownloadConfig();
+        Array.prototype.forEach.call(doc.querySelectorAll('[data-download="official"]'), function (link) {
+            if (!cfg.official.url) { return; }
+            link.setAttribute('href', cfg.official.url);
+            link.removeAttribute('download');
+            if (cfg.official.openInNewTab) {
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            } else {
+                link.removeAttribute('target');
+            }
+        });
+        Array.prototype.forEach.call(doc.querySelectorAll('[data-lanzou-download]'), function (link) {
+            // data-lanzou-url / data-lanzou-password 仅用于版本级自定义覆盖；
+            // 未设置覆盖时实时读取全局配置，确保修改配置即可全局生效。
+            var customUrl = link.getAttribute('data-lanzou-url') || '';
+            var targetUrl = customUrl || cfg.lanzou.url;
+            if (targetUrl) { link.setAttribute('href', targetUrl); }
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+        });
+        var textMap = {
+            'lanzou.password': cfg.lanzou.password,
+            'lanzou.url': cfg.lanzou.url,
+            'lanzou.label': cfg.lanzou.label,
+            'official.url': cfg.official.url,
+            'download.filename': cfg.filename,
+            'download.version': cfg.version
+        };
+        Array.prototype.forEach.call(doc.querySelectorAll('[data-config-text]'), function (el) {
+            var key = el.getAttribute('data-config-text');
+            if (Object.prototype.hasOwnProperty.call(textMap, key) && textMap[key]) {
+                el.textContent = textMap[key];
+            }
+        });
+        Array.prototype.forEach.call(doc.querySelectorAll('[data-config-link="lanzou.url"]'), function (el) {
+            if (cfg.lanzou.url) { el.setAttribute('href', cfg.lanzou.url); }
+            el.setAttribute('target', '_blank');
+            el.setAttribute('rel', 'noopener noreferrer');
+        });
+        Array.prototype.forEach.call(doc.querySelectorAll('[data-lanzou-password-badge]'), function (el) {
+            if (cfg.lanzou.password) { el.textContent = cfg.lanzou.badgePrefix + ' ' + cfg.lanzou.password; }
+        });
+    }
+
+    applyDownloadConfig();
+    window.AIRDownloadConfig = { get: getDownloadConfig, apply: applyDownloadConfig };
+
     /* ---------- 蓝奏云下载提示弹窗 ---------- */
-    var LANZOU_DOWNLOAD_URL = 'https://wwbgx.lanzouw.com/imVip4k6bnlg';
-    var LANZOU_DOWNLOAD_PASSWORD = '67xe';
     var lanzouModal = null;
     var lanzouLastFocus = null;
+    var lanzouCurrentUrl = '';
+    var lanzouCurrentPassword = '';
 
     function getLanzouModal() {
         if (lanzouModal) { return lanzouModal; }
@@ -270,23 +342,23 @@
                 '<button class="lanzou-modal-close" type="button" aria-label="关闭蓝奏云下载提示" data-lanzou-close>×</button>' +
                 '<span class="lanzou-modal-badge">蓝奏云网盘下载</span>' +
                 '<h2 id="lanzou-modal-title">蓝奏云下载 · 提取码提示</h2>' +
-                '<p class="lanzou-modal-desc">官网下载速度过慢时，可选择蓝奏云网盘下载作为替代方案。已自动带出下载密码，复制后打开蓝奏云页面输入即可。</p>' +
+                '<p class="lanzou-modal-desc">' + (getDownloadConfig().notes.slowOfficialTip || '官网下载速度过慢时，可选择蓝奏云网盘下载作为替代方案。') + '已自动带出下载密码，复制后打开蓝奏云页面输入即可。</p>' +
                 '<div class="lanzou-secret-row">' +
                     '<span class="lanzou-secret-label">下载密码</span>' +
-                    '<strong class="lanzou-password-value" id="lanzou-password-value">' + LANZOU_DOWNLOAD_PASSWORD + '</strong>' +
+                    '<strong class="lanzou-password-value" id="lanzou-password-value">' + (lanzouCurrentPassword || getDownloadConfig().lanzou.password) + '</strong>' +
                     '<button class="btn btn-primary btn-sm" id="lanzou-copy-password" type="button">复制密码</button>' +
                     '<span class="lanzou-copy-tip" id="lanzou-copy-feedback">正在尝试自动复制密码…</span>' +
                 '</div>' +
                 '<div class="lanzou-secret-row">' +
                     '<span class="lanzou-secret-label">下载链接</span>' +
-                    '<code class="lanzou-link-value" id="lanzou-link-value">' + LANZOU_DOWNLOAD_URL + '</code>' +
+                    '<code class="lanzou-link-value" id="lanzou-link-value">' + (lanzouCurrentUrl || getDownloadConfig().lanzou.url) + '</code>' +
                     '<button class="btn btn-ghost btn-sm" id="lanzou-copy-link" type="button">复制链接</button>' +
                 '</div>' +
                 '<div class="lanzou-modal-actions">' +
-                    '<a class="btn btn-primary" id="lanzou-open-link" href="' + LANZOU_DOWNLOAD_URL + '" target="_blank" rel="noopener noreferrer">打开蓝奏云下载页 <span aria-hidden="true">→</span></a>' +
+                    '<a class="btn btn-primary" id="lanzou-open-link" href="' + (lanzouCurrentUrl || getDownloadConfig().lanzou.url) + '" target="_blank" rel="noopener noreferrer">打开蓝奏云下载页 <span aria-hidden="true">→</span></a>' +
                     '<button class="btn btn-ghost" type="button" data-lanzou-close>稍后再下载</button>' +
                 '</div>' +
-                '<p class="lanzou-modal-tip">提示：蓝奏云下载为官网下载的备用渠道，安装包内容与官网下载一致；如官网下载速度正常，建议优先使用官网下载。</p>' +
+                '<p class="lanzou-modal-tip">提示：' + (getDownloadConfig().notes.lanzouFallbackTip || '蓝奏云下载为官网下载的备用渠道，安装包内容与官网下载一致；如官网下载速度正常，建议优先使用官网下载。') + '</p>' +
             '</div>';
         doc.body.appendChild(lanzouModal);
 
@@ -306,7 +378,7 @@
         var copyFeedback = lanzouModal.querySelector('#lanzou-copy-feedback');
         if (copyPasswordBtn) {
             copyPasswordBtn.addEventListener('click', function () {
-                copyText(LANZOU_DOWNLOAD_PASSWORD).then(function (ok) {
+                copyText(lanzouCurrentPassword || getDownloadConfig().lanzou.password).then(function (ok) {
                     if (ok) {
                         setLanzouCopyFeedback('提取码已复制，可直接粘贴到蓝奏云提取码输入框。');
                         var original = copyPasswordBtn.textContent;
@@ -322,7 +394,7 @@
         var copyLinkBtn = lanzouModal.querySelector('#lanzou-copy-link');
         if (copyLinkBtn) {
             copyLinkBtn.addEventListener('click', function () {
-                copyText(LANZOU_DOWNLOAD_URL).then(function (ok) {
+                copyText(lanzouCurrentUrl || getDownloadConfig().lanzou.url).then(function (ok) {
                     var original = copyLinkBtn.textContent;
                     if (ok) {
                         copyLinkBtn.textContent = '已复制';
@@ -365,15 +437,26 @@
     }
 
     function openLanzouModal(trigger) {
+        var cfg = getDownloadConfig();
+        var rawUrl = trigger && trigger.getAttribute ? trigger.getAttribute('data-lanzou-url') : '';
+        var rawPassword = trigger && trigger.getAttribute ? trigger.getAttribute('data-lanzou-password') : '';
+        lanzouCurrentUrl = /^https?:\/\//i.test(rawUrl || '') ? rawUrl : cfg.lanzou.url;
+        lanzouCurrentPassword = rawPassword ? String(rawPassword) : cfg.lanzou.password;
         var modal = getLanzouModal();
         if (!modal) { return; }
+        var pwdEl = modal.querySelector('#lanzou-password-value');
+        var linkEl = modal.querySelector('#lanzou-link-value');
+        var openLink = modal.querySelector('#lanzou-open-link');
+        if (pwdEl) { pwdEl.textContent = lanzouCurrentPassword; }
+        if (linkEl) { linkEl.textContent = lanzouCurrentUrl; }
+        if (openLink) { openLink.setAttribute('href', lanzouCurrentUrl); }
         lanzouLastFocus = trigger || doc.activeElement;
         modal.hidden = false;
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
         doc.body.classList.add('download-modal-open');
         setLanzouCopyFeedback('正在尝试自动复制密码…');
-        copyText(LANZOU_DOWNLOAD_PASSWORD).then(function (ok) {
+        copyText(lanzouCurrentPassword).then(function (ok) {
             setLanzouCopyFeedback(ok
                 ? '已自动复制提取码，可直接粘贴到蓝奏云提取码输入框。'
                 : '自动复制不可用，请点击右侧“复制密码”或手动选中密码复制。');

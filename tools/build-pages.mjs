@@ -6,10 +6,11 @@
    - 部署输出目录：仓库根目录（对应 GitHub Pages 分支部署 / (root)）
    - 所有页面资源均使用相对路径，自动适配 https://<user>.github.io/AIR-H5/
    本脚本执行“构建校验”：检查产物完整性、静态资源路径、
-   页面入口、.nojekyll、操作指南模块与下载包文件完整性。
+   页面入口、.nojekyll、操作指南模块、更新历史模块、统一下载配置与配置化约束。
    ============================================================ */
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -27,16 +28,23 @@ const requiredFiles = [
     'index.html',
     'api.html',
     'guide.html',
+    'updates.html',
+    'admin-updates.html',
     'css/styles.css',
     'css/api.css',
     'css/guide.css',
+    'css/updates.css',
     'js/main.js',
     'js/api-docs.js',
     'js/guide.js',
+    'js/updates-store.js',
+    'js/updates.js',
+    'js/admin-updates.js',
+    'config/site-config.js',
+    'data/updates.json',
     'assets/logo.png',
     'assets/favicon.ico',
     'assets/og-cover.png',
-    'downloads/AIR-Setup-1.0.0.exe',
     '.nojekyll'
 ];
 
@@ -104,12 +112,12 @@ function auditHtml(rel) {
 }
 
 const htmlCache = {};
-for (const rel of ['index.html', 'api.html', 'guide.html']) {
+for (const rel of ['index.html', 'api.html', 'guide.html', 'updates.html', 'admin-updates.html']) {
     htmlCache[rel] = auditHtml(rel);
 }
 
 // CSS 资源引用检查
-for (const rel of ['css/styles.css', 'css/api.css', 'css/guide.css']) {
+for (const rel of ['css/styles.css', 'css/api.css', 'css/guide.css', 'css/updates.css']) {
     const full = path.join(OUT_DIR, rel);
     if (!existsSync(full)) { continue; }
     const css = readFileSync(full, 'utf8');
@@ -126,7 +134,7 @@ for (const rel of ['css/styles.css', 'css/api.css', 'css/guide.css']) {
 }
 
 // 检查 GitHub Pages 绝对地址元数据与旧域名残留
-for (const rel of ['index.html', 'api.html', 'guide.html']) {
+for (const rel of ['index.html', 'api.html', 'guide.html', 'updates.html', 'admin-updates.html']) {
     const full = path.join(OUT_DIR, rel);
     if (!existsSync(full)) { continue; }
     const content = readFileSync(full, 'utf8');
@@ -173,14 +181,119 @@ if (!index.includes('id="guide-entry"')) {
 }
 pass('操作指南模块完整：功能说明 / 使用步骤 / 悬浮球专题 / FAQ / 首页与 API 页入口');
 
-// 检查下载安装包文件可用性
-const exePath = path.join(OUT_DIR, 'downloads', 'AIR-Setup-1.0.0.exe');
-if (existsSync(exePath) && statSync(exePath).size > 0) {
-    const sizeMB = (statSync(exePath).size / 1024 / 1024).toFixed(2);
-    pass(`下载安装包文件可用（${sizeMB} MB）`);
-} else {
-    fail('下载安装包 downloads/AIR-Setup-1.0.0.exe 缺失或为空');
+// 检查更新历史模块与配置数据
+const updatesHtml = htmlCache['updates.html'] || '';
+const adminHtml = htmlCache['admin-updates.html'] || '';
+if (!updatesHtml.includes('id="updates-list"') || !updatesHtml.includes('js/updates-store.js') || !updatesHtml.includes('js/updates.js')) {
+    fail('updates.html 缺少更新历史模块容器或未加载 updates-store.js / updates.js');
 }
+if (!adminHtml.includes('id="update-form"') || !adminHtml.includes('js/admin-updates.js') || !adminHtml.includes('js/updates-store.js')) {
+    fail('admin-updates.html 缺少后台管理表单或未加载 admin-updates.js / updates-store.js');
+}
+for (const rel of ['index.html', 'api.html', 'guide.html']) {
+    if (!(htmlCache[rel] || '').includes('updates.html')) {
+        fail(`${rel} 未提供更新历史入口链接`);
+    }
+}
+let updatesConfig = null;
+try {
+    updatesConfig = JSON.parse(readFileSync(path.join(OUT_DIR, 'data', 'updates.json'), 'utf8'));
+} catch (error) {
+    fail(`data/updates.json 无法解析：${error.message}`);
+}
+if (updatesConfig) {
+    if (!Array.isArray(updatesConfig.updates) || !updatesConfig.updates.length) {
+        fail('data/updates.json 缺少有效的 updates 版本记录数组');
+    } else {
+        const bad = updatesConfig.updates.filter((item) => !item.version || !item.date || !Array.isArray(item.changes) || !item.changes.length);
+        if (bad.length) {
+            fail(`data/updates.json 存在字段不完整的版本记录：${bad.map((item) => item.version || '未命名').join(', ')}`);
+        }
+        const invalidLinks = updatesConfig.updates.filter((item) => {
+            if (item.lanzouUrl && !/^https?:\/\//i.test(String(item.lanzouUrl))) { return true; }
+            if (item.officialUrl && !/^(https?:\/\/|\.?\/?[A-Za-z0-9_\-./?=&%#]+$)/i.test(String(item.officialUrl))) { return true; }
+            return false;
+        });
+        if (invalidLinks.length) {
+            fail('data/updates.json 存在非法的版本级下载覆盖链接');
+        }
+    }
+}
+pass('更新历史模块完整：公开展示页 / 后台管理 / data/updates.json 配置 / 全站入口（下载参数统一继承 config/site-config.js）');
+
+// 检查统一下载配置文件（config/site-config.js）
+const downloadConfigPath = path.join(OUT_DIR, 'config', 'site-config.js');
+let siteConfig = null;
+if (!existsSync(downloadConfigPath)) {
+    fail('缺少统一下载配置文件 config/site-config.js');
+} else {
+    try {
+        const sandbox = { window: {} };
+        vm.runInNewContext(readFileSync(downloadConfigPath, 'utf8'), sandbox, { timeout: 1000 });
+        siteConfig = sandbox.window && sandbox.window.AIR_SITE_CONFIG;
+    } catch (error) {
+        fail(`config/site-config.js 解析失败：${error.message}`);
+    }
+}
+if (siteConfig) {
+    const dl = siteConfig.download || {};
+    const official = dl.official || {};
+    const lanzou = dl.lanzou || {};
+    if (!/^https?:\/\//i.test(String(official.url || ''))) {
+        fail('config/site-config.js 的 download.official.url 必须为 http(s) 下载地址');
+    }
+    if (!/\.exe(?:[?#]|$)/i.test(String(official.url || ''))) {
+        fail('config/site-config.js 的 download.official.url 未指向 .exe 安装包');
+    }
+    if (!/^https?:\/\//i.test(String(lanzou.url || ''))) {
+        fail('config/site-config.js 的 download.lanzou.url 必须为 http(s) 地址');
+    }
+    if (!String(lanzou.url || '').includes('lanzou')) {
+        fail('config/site-config.js 的 download.lanzou.url 需为蓝奏云域名链接');
+    }
+    if (!String(lanzou.password || '').trim()) {
+        fail('config/site-config.js 缺少 download.lanzou.password');
+    }
+    if (!String(dl.filename || '').trim()) {
+        fail('config/site-config.js 缺少 download.filename');
+    }
+    pass(`统一下载配置校验通过：官网地址 ${official.url}；蓝奏云 ${lanzou.url}（密码已配置）`);
+}
+
+// 所有页面必须优先加载统一配置文件
+const pages = ['index.html', 'api.html', 'guide.html', 'updates.html', 'admin-updates.html'];
+for (const rel of pages) {
+    const html = htmlCache[rel] || '';
+    const cfgIdx = html.indexOf('config/site-config.js');
+    const mainIdx = html.indexOf('js/main.js');
+    if (cfgIdx === -1) {
+        fail(`${rel} 未加载统一下载配置文件 config/site-config.js`);
+    } else if (mainIdx !== -1 && cfgIdx > mainIdx) {
+        fail(`${rel} 的 config/site-config.js 必须在 js/main.js 之前加载`);
+    }
+}
+pass('五个页面均已在业务脚本前加载 config/site-config.js');
+
+// 禁止残留内置 downloads 目录与业务文件硬编码下载参数
+if (existsSync(path.join(OUT_DIR, 'downloads'))) {
+    fail('仍存在已废弃的内置 downloads 目录，请删除后重试');
+}
+const auditedFiles = [
+    'index.html', 'api.html', 'guide.html', 'updates.html', 'admin-updates.html',
+    'js/main.js', 'js/updates-store.js', 'js/updates.js', 'js/admin-updates.js', 'js/guide.js',
+    'data/updates.json', 'css/styles.css', 'css/updates.css'
+];
+const forbiddenTokens = ['downloads/AIR-Setup', '67xe', 'iDD2r4k8w3ib', 'imVip4k6bnlg', 'env-00jy77igk5c6'];
+for (const rel of auditedFiles) {
+    const full = path.join(OUT_DIR, rel);
+    if (!existsSync(full)) { continue; }
+    const content = readFileSync(full, 'utf8');
+    const hit = forbiddenTokens.find((token) => content.includes(token));
+    if (hit) {
+        fail(`${rel} 仍硬编码下载/蓝奏云参数（${hit}），请迁移到 config/site-config.js 或删除内置引用`);
+    }
+}
+pass('无内置 downloads 残留：下载与蓝奏云参数仅保存在 config/site-config.js');
 
 // 输出结果
 console.log('==============================================');
