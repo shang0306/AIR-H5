@@ -258,6 +258,8 @@
         return {
             version: cfg.version || '',
             filename: cfg.filename || '',
+            size: cfg.size || '',
+            sizeBytes: Number(cfg.sizeBytes) || 0,
             official: {
                 url: official.url || '',
                 label: official.label || '官网下载',
@@ -301,7 +303,10 @@
             'lanzou.label': cfg.lanzou.label,
             'official.url': cfg.official.url,
             'download.filename': cfg.filename,
-            'download.version': cfg.version
+            'download.size': cfg.size,
+            'download.sizeLabel': cfg.size ? '约 ' + cfg.size : '',
+            'download.version': cfg.version,
+            'download.versionSize': (cfg.version && cfg.size) ? '版本 ' + cfg.version + ' · 约 ' + cfg.size : ''
         };
         Array.prototype.forEach.call(doc.querySelectorAll('[data-config-text]'), function (el) {
             var key = el.getAttribute('data-config-text');

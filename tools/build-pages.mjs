@@ -251,7 +251,16 @@ if (siteConfig) {
     if (!String(dl.filename || '').trim()) {
         fail('config/site-config.js 缺少 download.filename');
     }
-    pass(`统一下载配置校验通过：官网地址 ${official.url}；蓝奏云 ${lanzou.url}（密码已配置）`);
+    if (!/^\d+(?:\.\d+)?\s?MB$/i.test(String(dl.size || '').trim())) {
+        fail('config/site-config.js 缺少有效的 download.size（格式示例：16.3 MB）');
+    }
+    if (!(Number(dl.sizeBytes) > 0)) {
+        fail('config/site-config.js 缺少有效的 download.sizeBytes（安装包实际字节数）');
+    }
+    if (!(htmlCache['index.html'] || '').includes('data-config-text="download.versionSize"')) {
+        fail('index.html 下载卡片未绑定 data-config-text="download.versionSize"');
+    }
+    pass(`统一下载配置校验通过：官网地址 ${official.url}；蓝奏云 ${lanzou.url}（密码已配置）；展示大小约 ${dl.size}`);
 }
 
 // 所有页面必须优先加载统一配置文件
@@ -277,7 +286,7 @@ const auditedFiles = [
     'js/main.js', 'js/updates-store.js', 'js/updates.js', 'js/guide.js',
     'data/updates.json', 'css/styles.css', 'css/updates.css'
 ];
-const forbiddenTokens = ['downloads/AIR-Setup', '67xe', 'iDD2r4k8w3ib', 'imVip4k6bnlg', 'env-00jy77igk5c6'];
+const forbiddenTokens = ['downloads/AIR-Setup', '67xe', 'iDD2r4k8w3ib', 'imVip4k6bnlg', 'env-00jy77igk5c6', '11.2 MB', '11.2MB', '16.3 MB', '16.3MB'];
 for (const rel of auditedFiles) {
     const full = path.join(OUT_DIR, rel);
     if (!existsSync(full)) { continue; }

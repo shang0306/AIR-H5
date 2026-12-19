@@ -4,6 +4,8 @@
    所有下载地址与蓝奏云参数统一在此维护：
    - download.version             当前版本号
    - download.filename            安装包文件名
+   - download.size                安装包展示大小（如 16.3 MB，页面统一展示为“约 16.3 MB”）
+   - download.sizeBytes           安装包实际字节数（用于核对）
    - download.official           官网下载配置（url / label / openInNewTab）
    - download.lanzou             蓝奏云配置（url / password / label / badgePrefix）
    - download.notes              下载提示文案
@@ -14,6 +16,8 @@ window.AIR_SITE_CONFIG = {
     download: {
         version: 'v1.0.0',
         filename: 'AIR-Setup-1.0.0.exe',
+        size: '16.3 MB',
+        sizeBytes: 17174496,
         official: {
             url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AIR-Setup-1.0.0.exe?expire_at=1797680005&er_sign=b0618344574df6d187d7770e0be88cc5',
             label: '官网下载',
