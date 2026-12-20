@@ -19,7 +19,7 @@ window.AIR_SITE_CONFIG = {
         size: '17.5 MB',
         sizeBytes: 18373072,
         official: {
-            url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AIR-Setup-1.0.0.exe?expire_at=1797767273&er_sign=450087bdfd32c8fcf5f873331167fddf',
+            url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AIR-Setup-1.0.0.exe?expire_at=1797768235&er_sign=a98010a80d5b214687afb30f1f2fe78b',
             label: '官网下载',
             openInNewTab: true
         },
