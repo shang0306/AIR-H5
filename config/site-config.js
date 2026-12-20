@@ -14,7 +14,7 @@
 window.AIR_SITE_CONFIG = {
     schemaVersion: 1,
     download: {
-        version: 'v1.0.0',
+        version: 'v1.0.1',
         filename: 'AIR-Setup-1.0.0.exe',
         size: '17.5 MB',
         sizeBytes: 18373072,
