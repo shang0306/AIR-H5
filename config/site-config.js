@@ -25,7 +25,7 @@ window.AIR_SITE_CONFIG = {
         },
         lanzou: {
             url: 'https://wwbgx.lanzouw.com/itO3c4kbyh3a',
-            password: 'dfm',
+            password: 'dfmr',
             label: '蓝奏云下载',
             badgePrefix: '密码'
         },
