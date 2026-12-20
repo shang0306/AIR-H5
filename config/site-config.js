@@ -19,7 +19,7 @@ window.AIR_SITE_CONFIG = {
         size: '17.5 MB',
         sizeBytes: 18373072,
         official: {
-            url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AIR-Setup-1.0.0.exe?expire_at=1797768235&er_sign=a98010a80d5b214687afb30f1f2fe78b',
+            url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AffinityBoosterBronze.png?expire_at=1797768921&er_sign=0d92dc73c2b3a666b1c01c17cbf733c6',
             label: '官网下载',
             openInNewTab: true
         },
