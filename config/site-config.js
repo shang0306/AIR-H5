@@ -14,12 +14,12 @@
 window.AIR_SITE_CONFIG = {
     schemaVersion: 1,
     download: {
-        version: 'v1.0.1',
+        version: 'v1.0.0',
         filename: 'AIR-Setup-1.0.0.exe',
         size: '17.5 MB',
         sizeBytes: 18373072,
         official: {
-            url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AffinityBoosterBronze.png?expire_at=1797768921&er_sign=0d92dc73c2b3a666b1c01c17cbf733c6',
+            url: 'https://env-00jy77igk5c6.normal.cloudstatic.cn/AIR-Setup-1.0.0.exe?expire_at=1797769493&er_sign=4b9d5a9d2406ced1427864e667d8f1af',
             label: '官网下载',
             openInNewTab: true
         },
